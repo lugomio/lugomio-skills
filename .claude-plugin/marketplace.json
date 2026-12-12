@@ -1,0 +1,14 @@
+{
+  "name": "lugomio-skills",
+  "description": "Coleção de skills reutilizáveis para agentes de IA.",
+  "owner": {
+    "name": "lugomio"
+  },
+  "plugins": [
+    {
+      "name": "lugom",
+      "source": "./",
+      "description": "Coleção de skills reutilizáveis para agentes de IA."
+    }
+  ]
+}
