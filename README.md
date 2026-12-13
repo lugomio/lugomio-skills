@@ -1,12 +1,15 @@
 # lugomio-skills
 
-Skills para agentes de IA, escritas uma única vez no formato aberto
-[Agent Skills](https://agentskills.io) e distribuídas como plugin para várias ferramentas.
+Skills para agentes de IA no formato aberto [Agent Skills](https://agentskills.io),
+distribuídas como o plugin `lugom`. O plugin é feito primeiro para o Claude Code; as
+skills de recurso também funcionam no Codex e no ChatGPT.
 
 ## Estrutura
 
 ```
-skills/<nome>/SKILL.md            fonte única de cada skill
+skills/dev/<nome>/                fluxo de desenvolvimento (Claude Code)
+skills/principles/<nome>/         princípios, um por skill (Claude Code)
+skills/resources/<nome>/          skills de recurso, portáteis
 AGENTS.md, docs/                  instruções para agentes de IA
 assets/icon.png                   ícone do plugin
 plugin.json                       manifesto portátil (Codex / ChatGPT)
@@ -17,11 +20,12 @@ scripts/validate.mjs              valida skills, manifestos e dados pessoais
 scripts/package.sh                gera um .zip por skill em dist/
 ```
 
-As ferramentas leem a mesma pasta `skills/`; os manifestos só apontam para ela.
+O manifesto do Claude Code lista os três grupos. As demais ferramentas recebem só
+`skills/resources`.
 
 ## Criar uma skill
 
-Crie `skills/minha-skill/SKILL.md`:
+Crie `skills/resources/minha-skill/SKILL.md`:
 
 ```markdown
 ---
@@ -45,7 +49,7 @@ node scripts/validate.mjs
 Para uma skill que só roda quando chamada pelo nome, desligue a ativação automática:
 
 - no frontmatter do `SKILL.md`, adicione `disable-model-invocation: true` (Claude Code);
-- crie `skills/minha-skill/agents/openai.yaml` (Codex/ChatGPT) com:
+- crie `skills/resources/minha-skill/agents/openai.yaml` (Codex/ChatGPT) com:
 
   ```yaml
   policy:
@@ -55,7 +59,8 @@ Para uma skill que só roda quando chamada pelo nome, desligue a ativação auto
 - termine a `description` com "Use somente quando o usuário pedir explicitamente por
   esta skill.", a única proteção nas demais ferramentas.
 
-O formato completo e as regras estão em [docs/skills.md](docs/skills.md).
+As skills de `skills/dev` e `skills/principles` são só para o Claude Code e seguem
+regras próprias. O formato completo e as regras estão em [docs/skills.md](docs/skills.md).
 
 ## Instalar
 
@@ -85,9 +90,10 @@ Depois, instale o plugin pelo diretório de plugins do app.
 ./scripts/package.sh
 ```
 
-Envie o `dist/<skill>.zip` desejado no menu de Skills da ferramenta.
+Envie o `dist/<skill>.zip` desejado no menu de Skills da ferramenta. O script empacota
+só as skills de `skills/resources`.
 
-**Outras ferramentas** compatíveis com Agent Skills: copie a pasta da skill para o
+**Outras ferramentas** compatíveis com Agent Skills: copie a pasta da skill de recurso para o
 diretório de skills da ferramenta.
 
 ## Publicar uma versão

@@ -1,8 +1,15 @@
 # AGENTS.md
 
 Repositório de skills no formato Agent Skills, distribuídas como o plugin `lugom`
-(marketplace `lugomio-skills`) para Claude Code, Codex/ChatGPT e outras ferramentas.
-Cada skill é escrita uma única vez em `skills/<nome>/`.
+(marketplace `lugomio-skills`). O plugin é feito primeiro para o Claude Code; Codex e
+ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez em
+`skills/<grupo>/<nome>/`.
+
+| Grupo | Conteúdo | Ferramentas |
+| - | - | - |
+| `skills/dev` | Fluxo de desenvolvimento: roteador, playbooks e skills que ele chama | Claude Code |
+| `skills/principles` | Um princípio por skill, com o nome `principle-<nome>` | Claude Code |
+| `skills/resources` | Skills de recurso para tarefas específicas, autocontidas | Claude Code, Codex, ChatGPT |
 
 ## Regras
 
@@ -11,7 +18,8 @@ Cada skill é escrita uma única vez em `skills/<nome>/`.
   em exemplos. Use valores fictícios (`usuario@example.com`, `/caminho/do/projeto`).
   Credenciais são lidas de variáveis de ambiente.
 - Pergunte se a skill é automática ou manual quando o pedido não deixar claro.
-- Documentação e skills em português, salvo pedido em contrário.
+- Documentação e texto das skills em português, salvo pedido em contrário. Nomes de
+  skills, playbooks e agentes em inglês.
 - Não renomeie o plugin nem o marketplace, e só altere `version` quando for pedido
   publicar.
 - Não adicione dependências nem `package.json` sem pedido.
@@ -27,8 +35,11 @@ Cada skill é escrita uma única vez em `skills/<nome>/`.
 ## Estrutura
 
 ```
-skills/<nome>/SKILL.md   fonte única de cada skill
+skills/dev/<nome>/        skills de fluxo de desenvolvimento
+skills/principles/<nome>/ princípios
+skills/resources/<nome>/  skills de recurso
 docs/                    referência para agentes, lida sob demanda
+docs/guide/              guia de uso do fluxo de desenvolvimento, lido pela skill dev-help
 assets/icon.png          ícone do plugin
 scripts/                 validador e empacotador
 ```
@@ -37,4 +48,4 @@ scripts/                 validador e empacotador
 
 - `node scripts/validate.mjs`: rode depois de qualquer alteração.
 - `claude plugin validate .`: valida o plugin no Claude Code.
-- `./scripts/package.sh`: gera `dist/<nome>.zip` por skill.
+- `./scripts/package.sh`: gera `dist/<nome>.zip` por skill de `skills/resources`.

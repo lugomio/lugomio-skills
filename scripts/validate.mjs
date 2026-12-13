@@ -28,44 +28,71 @@ function parseFrontmatter(text) {
 }
 
 // --- Skills ---
+// skills/<grupo>/<nome>/SKILL.md. O grupo define as regras: "resources" segue
+// docs/skills.md por inteiro; "dev" e "principles" são só para o Claude Code.
+const GROUPS = ['dev', 'principles', 'resources'];
 const skillsDir = join(root, 'skills');
-const skills = existsSync(skillsDir)
-  ? readdirSync(skillsDir).filter((d) => statSync(join(skillsDir, d)).isDirectory())
-  : [];
+const isDir = (path) => statSync(path).isDirectory();
+const seen = new Map();
+let count = 0;
 
-for (const dir of skills) {
-  const file = join(skillsDir, dir, 'SKILL.md');
-  if (!existsSync(file)) {
-    fail(join(skillsDir, dir), 'falta SKILL.md');
+for (const entry of existsSync(skillsDir) ? readdirSync(skillsDir) : []) {
+  if (entry === '.gitkeep' || GROUPS.includes(entry)) continue;
+  fail(join(skillsDir, entry), `fora de um grupo; use skills/{${GROUPS.join(',')}}/<nome>/`);
+}
+
+for (const group of GROUPS) {
+  const groupDir = join(skillsDir, group);
+  if (!existsSync(groupDir)) {
+    fail(groupDir, 'pasta de grupo ausente');
     continue;
   }
-  const fm = parseFrontmatter(readFileSync(file, 'utf8'));
-  if (!fm) {
-    fail(file, 'frontmatter YAML ausente ou malformado');
-    continue;
-  }
-  const { name, description } = fm;
-  if (!name) fail(file, 'campo "name" obrigatório');
-  else {
-    if (name !== dir) fail(file, `"name" (${name}) deve ser igual ao nome da pasta (${dir})`);
-    if (name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
-      fail(file, '"name" deve ter até 64 caracteres: minúsculas, números e hífens simples');
-  }
-  if (!description) fail(file, 'campo "description" obrigatório');
-  else if (description.length > 1024) fail(file, '"description" passa de 1024 caracteres');
-  if (fm.compatibility && fm.compatibility.length > 500)
-    fail(file, '"compatibility" passa de 500 caracteres');
+  for (const dir of readdirSync(groupDir).filter((d) => isDir(join(groupDir, d)))) {
+    count += 1;
+    const file = join(groupDir, dir, 'SKILL.md');
+    if (!existsSync(file)) {
+      fail(join(groupDir, dir), 'falta SKILL.md');
+      continue;
+    }
+    const fm = parseFrontmatter(readFileSync(file, 'utf8'));
+    if (!fm) {
+      fail(file, 'frontmatter YAML ausente ou malformado');
+      continue;
+    }
+    const { name, description } = fm;
+    if (!name) fail(file, 'campo "name" obrigatório');
+    else {
+      if (name !== dir) fail(file, `"name" (${name}) deve ser igual ao nome da pasta (${dir})`);
+      if (name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
+        fail(file, '"name" deve ter até 64 caracteres: minúsculas, números e hífens simples');
+      // O prefixo do plugin é o único namespace: /lugom:<nome> não distingue grupos
+      if (seen.has(name)) fail(file, `"name" repetido em skills/${seen.get(name)}/${name}`);
+      else seen.set(name, group);
+    }
+    if (!description) fail(file, 'campo "description" obrigatório');
+    else if (description.length > 1024) fail(file, '"description" passa de 1024 caracteres');
+    if (fm.compatibility && fm.compatibility.length > 500)
+      fail(file, '"compatibility" passa de 500 caracteres');
 
-  // Skill manual: as duas chaves de "sem ativação automática" devem andar juntas
-  const manualClaude = fm['disable-model-invocation'] === 'true';
-  const openaiYaml = join(skillsDir, dir, 'agents', 'openai.yaml');
-  const manualOpenai =
-    existsSync(openaiYaml) &&
-    /^\s*allow_implicit_invocation:\s*false\s*$/m.test(readFileSync(openaiYaml, 'utf8'));
-  if (manualClaude && !manualOpenai)
-    fail(file, 'skill manual sem agents/openai.yaml com "allow_implicit_invocation: false"');
-  if (manualOpenai && !manualClaude)
-    fail(file, 'agents/openai.yaml desliga a ativação automática, mas falta "disable-model-invocation: true"');
+    if (group === 'principles' && name && !name.startsWith('principle-'))
+      fail(file, 'skill em skills/principles deve se chamar "principle-<nome>"');
+
+    const openaiYaml = join(groupDir, dir, 'agents', 'openai.yaml');
+    if (group !== 'resources') {
+      if (existsSync(openaiYaml))
+        fail(openaiYaml, `skills/${group} é só para o Claude Code; remova agents/openai.yaml`);
+      continue;
+    }
+    // Skill manual: as duas chaves de "sem ativação automática" devem andar juntas
+    const manualClaude = fm['disable-model-invocation'] === 'true';
+    const manualOpenai =
+      existsSync(openaiYaml) &&
+      /^\s*allow_implicit_invocation:\s*false\s*$/m.test(readFileSync(openaiYaml, 'utf8'));
+    if (manualClaude && !manualOpenai)
+      fail(file, 'skill manual sem agents/openai.yaml com "allow_implicit_invocation: false"');
+    if (manualOpenai && !manualClaude)
+      fail(file, 'agents/openai.yaml desliga a ativação automática, mas falta "disable-model-invocation: true"');
+  }
 }
 
 // --- Manifestos ---
@@ -97,9 +124,16 @@ if (portable && claude) {
       fail(join(root, path), `não lista o plugin "${portable.name}"`);
   }
 }
+// O Claude Code só enxerga subpastas de skills/ listadas no manifesto
+if (claude) {
+  const listed = [...(Array.isArray(claude.skills) ? claude.skills : [])].sort().join(' ');
+  const wanted = GROUPS.map((g) => `./skills/${g}`).sort().join(' ');
+  if (listed !== wanted)
+    fail(join(root, '.claude-plugin/plugin.json'), `"skills" deve listar exatamente: ${wanted}`);
+}
 
 // --- Dados pessoais e segredos ---
-const SKIP = new Set(['.git', 'node_modules', 'dist']);
+const SKIP = new Set(['.git', 'node_modules', 'dist', 'tmp']);
 const PATTERNS = [
   [/[A-Za-z0-9._%+-]+@(?!example\.(?:com|org|net)\b)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/, 'endereço de e-mail'],
   [/(?:\/home\/|\/Users\/|C:\\Users\\)[A-Za-z0-9._-]+/, 'caminho de diretório pessoal'],
@@ -123,8 +157,8 @@ const self = fileURLToPath(import.meta.url);
       .toString('utf8')
       .split('\n')
       .forEach((line, i) => {
-        // "uses: owner/action@v4" em workflows não é e-mail
-        const text = line.replace(/\buses:\s*\S+/, '');
+        // "uses: owner/action@v4" em workflows e remotos SSH "git@host" não são e-mail
+        const text = line.replace(/\buses:\s*\S+/, '').replace(/\bgit@[\w.-]+/g, '');
         for (const [re, label] of PATTERNS)
           if (re.test(text)) fail(path, `linha ${i + 1}: possível ${label}`);
       });
@@ -135,4 +169,4 @@ if (errors.length) {
   console.error(errors.map((e) => `✖ ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`✔ ${skills.length} skill(s) e manifestos válidos; nenhum dado pessoal ou segredo encontrado`);
+console.log(`✔ ${count} skill(s) e manifestos válidos; nenhum dado pessoal ou segredo encontrado`);

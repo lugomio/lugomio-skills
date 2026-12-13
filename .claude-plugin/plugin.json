@@ -2,5 +2,6 @@
   "name": "lugom",
   "version": "0.1.0",
   "description": "Coleção de skills reutilizáveis para agentes de IA.",
-  "license": "MIT"
+  "license": "MIT",
+  "skills": ["./skills/dev", "./skills/principles", "./skills/resources"]
 }

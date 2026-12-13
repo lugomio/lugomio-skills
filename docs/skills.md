@@ -2,9 +2,21 @@
 
 ## Passos
 
-1. Crie `skills/<nome>/SKILL.md` com frontmatter e instruções.
-2. Se for manual, aplique [Skill manual](#skill-manual).
+1. Escolha o grupo (ver [Grupos](#grupos)) e crie `skills/<grupo>/<nome>/SKILL.md` com
+   frontmatter e instruções.
+2. Se for uma skill de recurso manual, aplique [Skill manual](#skill-manual).
 3. Rode `node scripts/validate.mjs`.
+
+## Grupos
+
+| Grupo | Para quê | Regras |
+| - | - | - |
+| `skills/resources` | Uma tarefa específica (editar vídeo, por exemplo) | Todas as deste arquivo |
+| `skills/dev` | Fluxo de desenvolvimento | [Skills só para o Claude Code](#skills-só-para-o-claude-code) |
+| `skills/principles` | Um princípio por skill, com o nome `principle-<nome>` | [Skills só para o Claude Code](#skills-só-para-o-claude-code) |
+
+O nome da skill é único no plugin inteiro: a chamada é `/lugom:<nome>`, sem o grupo.
+Uma skill criada direto em `skills/`, fora de um grupo, não é carregada.
 
 ## Como o agente usa a skill
 
@@ -18,14 +30,15 @@ em arquivos separados.
 ## Pasta
 
 ```
-skills/<nome>/
+skills/<grupo>/<nome>/
 ├── SKILL.md       obrigatório
 ├── scripts/       código que o agente executa
 ├── references/    documentação lida sob demanda
 └── assets/        modelos, imagens e dados
 ```
 
-A pasta é autocontida: não cite arquivos de fora dela nem outra skill.
+Em `skills/resources`, a pasta é autocontida: não cite arquivos de fora dela nem outra
+skill.
 
 ## Frontmatter
 
@@ -45,7 +58,8 @@ description: O que a skill faz e quando usá-la.
 | `metadata` | Mapa de texto para texto. |
 | `allowed-tools` | Ferramentas pré-aprovadas, separadas por espaço. Experimental. |
 
-Não use outros campos, exceto `disable-model-invocation` em skill manual.
+Em `skills/resources`, não use outros campos, exceto `disable-model-invocation` em skill
+manual.
 
 ## Corpo
 
@@ -58,9 +72,22 @@ Não use outros campos, exceto `disable-model-invocation` em skill manual.
 - Não dependa de recursos de uma ferramenta específica (comandos de barra, subagentes).
   Se for inevitável, declare em `compatibility` e descreva a alternativa.
 
+## Skills só para o Claude Code
+
+Valem para `skills/dev` e `skills/principles`. Elas formam um sistema e usam recursos do
+Claude Code, então três regras acima mudam:
+
+- Podem citar outras skills e agentes do plugin pelo nome.
+- Podem usar campos de frontmatter do Claude Code, como `disable-model-invocation`,
+  `user-invocable`, `allowed-tools`, `context` e `agent`.
+- Podem depender de subagentes, lista de tarefas e comandos de barra.
+
+Não levam `agents/openai.yaml` nem a frase final de skill manual na `description`: não
+são distribuídas para outras ferramentas.
+
 ## Skill manual
 
-Skill que só roda quando o usuário a chama pelo nome. Exige os três itens; o validador
+Vale para `skills/resources`. Skill que só roda quando o usuário a chama pelo nome. Exige os três itens; o validador
 falha se só um dos dois primeiros estiver presente.
 
 1. No frontmatter, para o Claude Code (chamada: `/lugom:<nome>`):
@@ -69,7 +96,7 @@ falha se só um dos dois primeiros estiver presente.
    disable-model-invocation: true
    ```
 
-2. Em `skills/<nome>/agents/openai.yaml`, para Codex (`$<nome>`) e ChatGPT (`@<nome>`):
+2. Em `skills/resources/<nome>/agents/openai.yaml`, para Codex (`$<nome>`) e ChatGPT (`@<nome>`):
 
    ```yaml
    policy:

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Gera dist/<skill>.zip para cada skill (formato de upload do ChatGPT e do Claude):
+# Gera dist/<skill>.zip para cada skill de skills/resources (formato de upload do
+# ChatGPT e do Claude; as skills de dev e principles só funcionam dentro do plugin):
 # uma pasta de topo com o nome da skill contendo o SKILL.md.
 set -euo pipefail
 
@@ -9,7 +10,7 @@ node "$root/scripts/validate.mjs"
 rm -rf "$root/dist"
 mkdir -p "$root/dist"
 
-cd "$root/skills"
+cd "$root/skills/resources"
 count=0
 for dir in */; do
   [ -f "${dir}SKILL.md" ] || continue
