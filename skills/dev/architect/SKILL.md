@@ -1,11 +1,11 @@
 ---
 name: architect
-description: "Esboce tipos, assinaturas e estrutura de módulos antes do código, depois acompanhe enquanto a implementação preenche. Use com /architect, 'arquitete isto', 'projete isto', ou em trabalho não trivial em que pular para o código fixaria a forma errada."
+description: "Desenhe os tipos, as assinaturas e a estrutura de módulos antes de escrever código. Depois acompanhe enquanto a implementação preenche o desenho. Use com /architect, 'arquitete isto', 'projete isto', ou em trabalho não trivial em que ir direto para o código travaria o projeto na forma errada."
 disable-model-invocation: true
 ---
 
 # Architect
 
-Antes de escrever código, rastreie todo sistema em que a mudança toca, depois esboce duas formas diferentes para ela (tipos, assinaturas, fronteiras de módulo) e escolha aquela em que cada pedaço de estado tem um dono, cada tarefa tem um jeito de ser feita e os chamadores precisam saber menos. Redesenhe em vez de remendar se as gambiarras se repetirem.
+Antes de escrever código, percorra todos os sistemas em que a mudança toca. Depois esboce duas formas diferentes para a mudança: tipos, assinaturas e fronteiras de módulo. Escolha a forma em que cada pedaço de estado tem um dono só, cada tarefa tem um jeito só de ser feita e quem chama precisa saber menos. Se você perceber que está fazendo uma gambiarra atrás da outra, pare de remendar e redesenhe.
 
-Para um design grande ou contestado, rode a skill **arena** em vez de esboçar sozinho.
+Se o design for grande ou se houver discordância sobre ele, rode a skill **arena** em vez de esboçar sozinho.

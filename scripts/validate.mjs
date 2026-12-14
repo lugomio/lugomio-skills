@@ -29,8 +29,8 @@ function parseFrontmatter(text) {
 
 // --- Skills ---
 // skills/<grupo>/<nome>/SKILL.md. O grupo define as regras: "resources" segue
-// docs/skills.md por inteiro; "dev" e "principles" são só para o Claude Code.
-const GROUPS = ['dev', 'principles', 'resources'];
+// docs/skills.md por inteiro; "dev" é só para o Claude Code.
+const GROUPS = ['dev', 'resources'];
 const skillsDir = join(root, 'skills');
 const isDir = (path) => statSync(path).isDirectory();
 const seen = new Map();
@@ -73,9 +73,6 @@ for (const group of GROUPS) {
     else if (description.length > 1024) fail(file, '"description" passa de 1024 caracteres');
     if (fm.compatibility && fm.compatibility.length > 500)
       fail(file, '"compatibility" passa de 500 caracteres');
-
-    if (group === 'principles' && name && !name.startsWith('principle-'))
-      fail(file, 'skill em skills/principles deve se chamar "principle-<nome>"');
 
     const openaiYaml = join(groupDir, dir, 'agents', 'openai.yaml');
     if (group !== 'resources') {

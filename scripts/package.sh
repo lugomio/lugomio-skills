@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gera dist/<skill>.zip para cada skill de skills/resources (formato de upload do
-# ChatGPT e do Claude; as skills de dev e principles só funcionam dentro do plugin):
+# ChatGPT e do Claude; as skills de dev só funcionam dentro do plugin):
 # uma pasta de topo com o nome da skill contendo o SKILL.md.
 set -euo pipefail
 

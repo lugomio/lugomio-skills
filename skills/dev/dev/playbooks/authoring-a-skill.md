@@ -1,12 +1,12 @@
 ### Authoring or modifying a skill
 
-**A voz da skill é sua.**
+**A voz da skill é responsabilidade sua.**
 
-1. Siga o formato Agent Skills (uma pasta com `SKILL.md`) e, se o repositório tiver um guia de skills, siga-o.
-2. Valide a skill: o frontmatter tem `name` e `description`, os arquivos citados existem, os links entre skills resolvem.
-3. Casos de teste, se for estrutural. Dispense se for subjetivo.
+1. Siga o formato Agent Skills (uma pasta com `SKILL.md`). Se o repositório tiver um guia de skills, siga o guia também.
+2. Valide a skill. Confira se o frontmatter tem `name` e `description`, se os arquivos citados existem e se os links entre skills funcionam.
+3. Escreva casos de teste se a mudança for estrutural. Se for subjetiva, pode dispensar.
 4. Rode **Opening a PR**.
 
-Na dúvida, apague. Mantenha só a prosa que muda uma decisão. Mande fazer a coisa e pule a razão. Explique só quando a regra for confusa sem explicação. Case o tom com o escopo. Aponte para fontes estruturais (tipos, READMEs, configuração), conforme a skill de princípio **encode-lessons-in-structure**. Delegue a outras skills pelo caminho. Não repita o que elas dizem. Um fluxo em que você esbarra sempre e que não está registrado → proponha uma skill nova.
+Na dúvida, apague. Mantenha só o texto que muda uma decisão. Diga o que fazer e pule o motivo. Explique só quando a regra ficar confusa sem a explicação. Ajuste o tom ao escopo. Aponte para fontes estruturais (tipos, READMEs, configuração), conforme o princípio **encode-lessons-in-structure**. Para delegar a outra skill, cite o caminho dela. Não repita o que ela diz. Se você esbarra sempre no mesmo fluxo e ele não está registrado, proponha uma skill nova.
 
-**Resposta:** um resumo da skill, as principais decisões de design, as notas de validação.
+**Resposta:** um resumo da skill, as principais decisões de design e as notas de validação.

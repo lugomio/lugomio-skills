@@ -1,32 +1,32 @@
 ---
 name: control-ui
-description: Monte ou adapte um aparato local de navegador/CDP para conduzir e inspecionar uma UI web, de IDE ou de Electron. Use para verificação local de UI, capturas de tela, snapshots de acessibilidade, profiles de desempenho, comparações visuais ou reprodução de bugs de UI.
+description: "Monte ou adapte um aparato local de navegador/CDP para controlar e inspecionar uma UI web, de IDE ou de Electron. Use para verificar a UI localmente, tirar capturas de tela e snapshots de acessibilidade, fazer profiles de desempenho, comparar o visual ou reproduzir bugs de UI."
 ---
 
 # Control UI
 
-Use automação local de navegador para verificar o comportamento da UI com evidência. Primeiro reaproveite o aparato de Playwright, de navegador ou de Electron do próprio repositório, se existir; do contrário, monte um aparato local temporário em volta do servidor de desenvolvimento do app ou da porta de debug do Chromium.
+Use automação local de navegador para verificar o comportamento da UI com evidência. Primeiro veja se o repositório já tem um aparato de Playwright, de navegador ou de Electron e use esse. Se não tiver, monte um aparato local temporário em volta do servidor de desenvolvimento do app ou da porta de debug do Chromium.
 
 ## Para que serve
 
 - Reproduzir bugs de UI que dependem de foco real do navegador, entrada de teclado, rolagem, redimensionamento ou renderização.
 - Verificar mudanças visuais ou de acessibilidade com capturas de tela e snapshots.
-- Checar o comportamento local de web, IDE ou Electron antes de entregar.
+- Checar como o app web, de IDE ou de Electron se comporta localmente antes de entregar.
 - Capturar logs de console, logs de rede, profiles de CPU, traces ou snapshots de heap.
 - Criar evidência de antes e depois para `verify-this`.
 
 ## Padrão de montagem
 
-1. Inicie o app localmente com o comando de desenvolvimento documentado no repositório.
-2. Descubra os aparatos locais existentes: testes de Playwright, specs de Cypress, Storybook, scripts de navegador, scripts de inicialização do Electron ou ferramentas de snapshot.
-3. Para um app web, conecte-se à URL local com o ferramental de navegador existente.
-4. Para Electron/Chromium, habilite uma porta de debug remoto quando houver suporte.
-5. Selecione a página certa por marcadores estáveis do app, não só pela ordem das abas.
-6. Prefira papéis de acessibilidade, rótulos e seletores `data-*` estáveis a coordenadas.
+1. Inicie o app localmente com o comando de desenvolvimento que está documentado no repositório.
+2. Procure os aparatos locais que já existem: testes de Playwright, specs de Cypress, Storybook, scripts de navegador, scripts de inicialização do Electron ou ferramentas de snapshot.
+3. Se for um app web, conecte na URL local com as ferramentas de navegador que já existem.
+4. Se for Electron/Chromium, ligue uma porta de debug remoto quando o app tiver suporte.
+5. Escolha a página certa por marcadores estáveis do app, não só pela ordem das abas.
+6. Prefira papéis de acessibilidade, rótulos e seletores `data-*` estáveis. Deixe coordenadas por último.
 
 ## Aparato web genérico
 
-Use o ferramental de navegador instalado no repositório quando possível. Se o repositório já tiver Playwright, uma sonda mínima avulsa é assim:
+Quando der, use as ferramentas de navegador que já estão instaladas no repositório. Se o repositório já tiver Playwright, uma sonda mínima avulsa fica assim:
 
 ```javascript
 import { chromium } from "playwright";
@@ -39,11 +39,11 @@ await page.screenshot({ path: "/tmp/ui-harness-after.png", fullPage: true });
 await browser.close();
 ```
 
-Não adicione o Playwright como dependência do projeto só para esta sonda, a menos que o usuário peça. Prefira as dependências de desenvolvimento existentes ou ferramentas de navegador externas já disponíveis no ambiente.
+Não adicione o Playwright como dependência do projeto só para esta sonda, a não ser que o usuário peça. Prefira as dependências de desenvolvimento que já existem ou ferramentas de navegador externas que já estão disponíveis no ambiente.
 
 ## Aparato CDP genérico
 
-Para Electron ou um app Chromium iniciado com `--remote-debugging-port=<port>`, conecte-se por CDP:
+Para Electron ou um app Chromium iniciado com `--remote-debugging-port=<port>`, conecte por CDP:
 
 ```javascript
 import { chromium } from "playwright";
@@ -74,36 +74,38 @@ Troque `<app-root-selector>` por um marcador estável do repositório atual, com
 
 ## Ciclo de interação
 
-1. Capture um snapshot ou uma captura de tela da página antes de agir.
-2. Escolha um alvo a partir da estrutura mais recente da página.
+1. Antes de agir, tire um snapshot ou uma captura de tela da página.
+2. Escolha um alvo olhando a estrutura mais recente da página.
 3. Faça exatamente uma ação estrutural: clicar, digitar, pressionar tecla, arrastar, rolar, navegar ou redimensionar.
-4. Capture um snapshot ou uma captura de tela novos.
-5. Verifique a mudança de estado esperada.
-6. Salve os artefatos para comparações de antes e depois quando o usuário tiver pedido prova.
+4. Tire um snapshot ou uma captura de tela novos.
+5. Confira se o estado mudou do jeito que você esperava.
+6. Se o usuário pediu prova, salve os artefatos para comparar o antes e o depois.
+
+Este ciclo, uma ação por vez, serve para explorar uma tela que você ainda não conhece. Quando o caminho já é conhecido, escreva o caminho inteiro em um script e rode de uma vez. É mais rápido e gasta menos.
 
 ## Capacidades do CDP
 
-Use CDP bruto só quando as APIs de navegador de nível mais alto não bastarem:
+Use CDP bruto só quando as APIs de navegador de nível mais alto não derem conta:
 
 - Desempenho: profiles de CPU, traces, paint flashing, medidor de FPS, inspeção de layout shift.
-- Memória: snapshots de heap e GC forçado para investigações de vazamento.
+- Memória: snapshots de heap e GC forçado para investigar vazamentos.
 - Rede: bloqueio de requisições, limitação de banda, desativação de cache, logs de requisição e resposta.
 - Renderização: mudanças de viewport, emulação de esquema de cores, movimento reduzido, checagens de acessibilidade.
 - Depuração: streaming do console, captura de exceções, snapshots de DOM.
 
 ## Seleção de página
 
-Quando várias janelas ou abas do app compartilham uma porta de debug:
+Quando várias janelas ou abas do app usam a mesma porta de debug:
 
-- Prefira um marcador positivo da superfície sob teste, como um seletor da raiz do app.
-- Use um marcador negativo para evitar a superfície errada quando necessário.
-- Se nenhuma página casar, liste os títulos e as URLs das páginas disponíveis em vez de adivinhar.
+- Prefira um marcador positivo da superfície que você está testando, como um seletor da raiz do app.
+- Quando precisar, use um marcador negativo para não cair na superfície errada.
+- Se nenhuma página bater, liste os títulos e as URLs das páginas disponíveis. Não tente adivinhar.
 
 ## Salvaguardas
 
-- Não confie em referências de elemento obsoletas depois de navegação ou de mudanças estruturais.
-- Evite cliques por coordenada, a menos que uma captura de tela nova tenha sido tirada imediatamente antes do clique.
-- Mantenha os dados de teste locais e descartáveis.
-- Não guarde capturas de tela nem snapshots de heap de workspaces com dados sensíveis, a menos que o usuário concorde explicitamente.
-- Não fixe no código seletores, portas ou caminhos de script de outro repositório. Descubra os marcadores locais do app no repositório atual.
-- Limpe servidores de desenvolvimento, sessões de debug e perfis temporários ao terminar.
+- Depois de uma navegação ou de uma mudança estrutural, não confie em referências de elemento antigas.
+- Evite cliques por coordenada, a não ser que você tenha tirado uma captura de tela nova logo antes do clique.
+- Use dados de teste locais e descartáveis.
+- Não guarde capturas de tela nem snapshots de heap de workspaces com dados sensíveis, a não ser que o usuário concorde de forma explícita.
+- Não escreva no código seletores, portas ou caminhos de script fixos de outro repositório. Descubra os marcadores locais do app no repositório atual.
+- Ao terminar, encerre servidores de desenvolvimento e sessões de debug e apague os perfis temporários.

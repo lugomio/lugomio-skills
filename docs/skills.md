@@ -13,7 +13,6 @@
 | - | - | - |
 | `skills/resources` | Uma tarefa específica (editar vídeo, por exemplo) | Todas as deste arquivo |
 | `skills/dev` | Fluxo de desenvolvimento | [Skills só para o Claude Code](#skills-só-para-o-claude-code) |
-| `skills/principles` | Um princípio por skill, com o nome `principle-<nome>` | [Skills só para o Claude Code](#skills-só-para-o-claude-code) |
 
 O nome da skill é único no plugin inteiro: a chamada é `/lugom:<nome>`, sem o grupo.
 Uma skill criada direto em `skills/`, fora de um grupo, não é carregada.
@@ -72,9 +71,23 @@ manual.
 - Não dependa de recursos de uma ferramenta específica (comandos de barra, subagentes).
   Se for inevitável, declare em `compatibility` e descreva a alternativa.
 
+## Tom do texto
+
+Escreva como o dono do repositório falaria com o agente: português do dia a dia, direto,
+tratando o agente por "você".
+
+- Uma instrução por frase. Quebre a frase longa em duas.
+- Prefira a palavra comum à rebuscada ("jeito" em vez de "critério", "remendo" em vez de
+  "mecanismo de correção").
+- Não troque um termo quando a troca prejudica a explicação. Termos técnicos e termos que
+  carregam o sentido da regra ficam ("premissa", "invariante", "worktree", "diff").
+- Evite pronome grudado no verbo ("teste-a", "fazê-lo"). Repita o nome ("teste a premissa").
+- Onde a regra for abstrata, diga o caso concreto.
+- Simplificar não é cortar: toda condição, exceção, número e passo continua no texto.
+
 ## Skills só para o Claude Code
 
-Valem para `skills/dev` e `skills/principles`. Elas formam um sistema e usam recursos do
+Valem para `skills/dev`. Elas formam um sistema e usam recursos do
 Claude Code, então três regras acima mudam:
 
 - Podem citar outras skills e agentes do plugin pelo nome.

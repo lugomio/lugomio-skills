@@ -1,10 +1,10 @@
 # Padrões de TypeScript
 
-Exemplos de código para cada regra do `SKILL.md`. Os princípios por trás valem para qualquer linguagem. Veja as skills de princípio **type-system-discipline** e **boundary-discipline**.
+Exemplos de código para cada regra do `SKILL.md`. Os princípios por trás das regras valem para qualquer linguagem. Veja os princípios **model-the-domain** e **boundary-discipline**.
 
 ## Tipos com marca
 
-Marque os primitivos para que não possam ser trocados. Valide uma vez, na fronteira. O código adiante confia no tipo.
+Marque os primitivos para que ninguém troque um pelo outro. Valide uma vez, na fronteira. O código que vem depois confia no tipo.
 
 ```ts
 type AgentId = string & { readonly __brand: "AgentId" };
@@ -27,7 +27,7 @@ Siga a forma `readonly __brand: 'X'`. Não invente uma convenção nova.
 
 ## Uniões discriminadas
 
-Modele as variantes com um discriminante literal. Toda variante tem o mesmo nome de campo e o valor de cada variante é único, então combinações impossíveis não podem ser representadas.
+Modele as variantes com um discriminante literal. Toda variante usa o mesmo nome de campo, e o valor desse campo é único em cada variante. Assim não dá para representar combinações impossíveis.
 
 ```ts
 // Don't. Boolean + optionals lets contradictory states exist.
@@ -40,13 +40,13 @@ type DiffState =
   | { kind: "error"; error: string };
 ```
 
-Escolha um nome de discriminante (`kind`, `type`, `tag`) e mantenha-o.
+Escolha um nome de discriminante (`kind`, `type`, `tag`) e use sempre esse nome.
 
 ## Modelagem construtiva
 
-Monte o tipo a partir de partes que são todas legais, em vez de restringir um tipo frouxo com checagens em tempo de execução.
+Monte o tipo a partir de partes que são todas legais. Não pegue um tipo frouxo para depois restringir com checagens em tempo de execução.
 
-Não vazio, por uma tupla variádica:
+Não vazio, com uma tupla variádica:
 
 ```ts
 type NonEmpty<T> = [T, ...T[]];
@@ -63,7 +63,7 @@ function pickWinner(entries: NonEmpty<string>): string {
 }
 ```
 
-Onde chega um `T[]` comum, estreite uma vez com um guard. O fato passa então a viajar no tipo:
+Onde chega um `T[]` comum, estreite uma vez com um guard. Daí em diante o fato viaja no tipo:
 
 ```ts
 const isNonEmpty = <T>(arr: T[]): arr is NonEmpty<T> => arr.length > 0;
@@ -85,7 +85,7 @@ type TimeRange = { start: Date; end: Date }; // start <= end
 type TimeRange = { start: Date; durationMs: number };
 ```
 
-Mantenha `durationMs` como um número comum. Marque-o (conforme Tipos com marca) só se um número cru puder ser passado onde se espera uma duração, não por reflexo. Escolha a representação que torna o estado ruim impossível de construir, depois exponha por cima a leitura de que você precisa (`pairs.flat()`, um helper `rangeEnd()`).
+Mantenha `durationMs` como um número comum. Só marque esse número (conforme Tipos com marca) se alguém puder passar um número cru onde se espera uma duração. Não marque por reflexo. Escolha a representação que torna impossível construir o estado ruim. Depois ofereça por cima a leitura de que você precisa (`pairs.flat()`, um helper `rangeEnd()`).
 
 ## Tipo total mais simples
 
@@ -95,7 +95,7 @@ Não fortaleça tudo. Mantenha `T[]` quando toda operação sobre ele é total:
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0); // [] is 0, fine
 ```
 
-Fortaleça quando o tipo frouxo força uma mentira em um ponto de uso. Os sinais são `!`, `arr[0] as T` e um throw de "nunca deveria acontecer":
+Fortaleça quando o tipo frouxo obriga o código a mentir em um ponto de uso. Os sinais são `!`, `arr[0] as T` e um throw de "nunca deveria acontecer":
 
 ```ts
 // Don't: partiality smuggled past the compiler
@@ -109,7 +109,7 @@ function newestSession(sessions: NonEmpty<Session>): Session {
 }
 ```
 
-Enfraquecer o resultado para `Session | undefined` é a outra assinatura total.
+A outra assinatura total é enfraquecer o resultado para `Session | undefined`.
 
 ## `unknown` em vez de `any`
 
@@ -129,11 +129,11 @@ function handle(input: unknown) {
 }
 ```
 
-As fontes externas incluem payloads de RPC, `JSON.parse`, `postMessage`, IPC, conteúdo de arquivos, variáveis de ambiente e resultados de banco de dados.
+São fontes externas: payloads de RPC, `JSON.parse`, `postMessage`, IPC, conteúdo de arquivos, variáveis de ambiente e resultados de banco de dados.
 
 ## Esquemas antes de guardas feitas à mão
 
-Antes de escrever um type guard propriedade por propriedade para dado externo, procure a biblioteca de esquemas em tempo de execução do repositório e os esquemas existentes. Deixe um único esquema ser dono da validação e derive dele o tipo TypeScript. Não mantenha um esquema, uma interface duplicada e um guard que podem se afastar um do outro.
+Antes de escrever um type guard propriedade por propriedade para dado externo, procure a biblioteca de esquemas em tempo de execução do repositório e os esquemas que já existem. Deixe um único esquema ser o dono da validação e derive desse esquema o tipo TypeScript. Não mantenha um esquema, uma interface duplicada e um guard, porque os três podem se afastar um do outro.
 
 ```ts
 import { z } from "zod";
@@ -150,11 +150,11 @@ function parseUser(input: unknown): User {
 }
 ```
 
-Use `safeParse` quando a falha for um ramo esperado. Use o helper de inferência equivalente quando o repositório usar outra biblioteca de esquemas. Não adicione uma dependência nova de esquemas por causa de um guard. Esta regra prefere o sistema de esquemas em que a base de código já confia.
+Use `safeParse` quando a falha for um ramo esperado. Se o repositório usar outra biblioteca de esquemas, use o helper de inferência equivalente. Não adicione uma dependência nova de esquemas por causa de um guard. Esta regra prefere o sistema de esquemas em que a base de código já confia.
 
 ## Sem casts `as`
 
-Todo `as` é uma possível quebra em tempo de execução. Faça cast só depois que o sistema de tipos tiver verificado a afirmação.
+Todo `as` pode virar uma quebra em tempo de execução. Só faça cast depois que o sistema de tipos tiver verificado a afirmação.
 
 ```ts
 import { z } from "zod";
@@ -176,7 +176,7 @@ function parseUser(data: unknown): User {
 }
 ```
 
-Quando o tipo vem primeiro, anote o validador com o tipo que ele prova. O compilador passa então a rejeitar um validador que prova menos que o tipo. Remova `name` do objeto abaixo e a atribuição deixa de compilar.
+Quando o tipo vem primeiro, anote o validador com o tipo que ele prova. Com isso, o compilador rejeita um validador que prova menos que o tipo. Tire `name` do objeto abaixo e a atribuição deixa de compilar.
 
 ```ts
 type User = { id: string; name: string };
@@ -184,19 +184,19 @@ type User = { id: string; name: string };
 const userSchema: z.ZodType<User> = z.object({ id: z.string(), name: z.string() });
 ```
 
-Ao tirar um `as` de código existente, identifique por que o TypeScript não consegue inferir:
+Quando for tirar um `as` de código que já existe, descubra por que o TypeScript não consegue inferir:
 
-- Falta um discriminante: adicione um, passe para uma união discriminada.
-- Tipo de origem largo demais (por exemplo, `Record<string, unknown>`): estreite-o.
-- Fronteira sem tipo: converta com o esquema que é dono da forma. Adicione um esquema só onde não existe nenhum.
-- Genuinamente inexprimível: use um tipo com marca ou `satisfies`.
+- Falta um discriminante: adicione um e passe para uma união discriminada.
+- O tipo de origem é largo demais (por exemplo, `Record<string, unknown>`): estreite esse tipo.
+- A fronteira não tem tipo: converta com o esquema que é dono da forma. Só adicione um esquema onde não existe nenhum.
+- Não dá mesmo para expressar: use um tipo com marca ou `satisfies`.
 
 ## Hierarquia de estreitamento
 
 Do melhor ao último recurso:
 
-1. **Switch ou if em união discriminada.** O compilador estreita automaticamente.
-2. **Operador `in`.** `"key" in obj` estreita para as variantes que contêm aquela chave.
+1. **Switch ou if em união discriminada.** O compilador estreita sozinho.
+2. **Operador `in`.** `"key" in obj` estreita para as variantes que têm aquela chave.
 3. **`typeof` / `instanceof`.** Para primitivos e instâncias de classe.
 4. **Type guard definido pelo usuário.** Quando os anteriores não bastam.
 5. **Cast `as`.** Só depois da validação.
@@ -210,7 +210,7 @@ function area(s: Shape): number {
 
 ## Type guards
 
-Um guard precisa de fato verificar o que afirma. Um guard mentiroso é pior que `as`.
+Um guard precisa verificar de verdade o que afirma. Um guard mentiroso é pior que `as`.
 
 ```ts
 function isCircle(s: Shape): s is Shape & { kind: "circle" } {
@@ -218,7 +218,7 @@ function isCircle(s: Shape): s is Shape & { kind: "circle" } {
 }
 ```
 
-Prefira o estreitamento por discriminante quando possível.
+Quando der, prefira o estreitamento por discriminante.
 
 ## Exaustividade
 
@@ -256,7 +256,7 @@ function handle(s: Shape): void {
 }
 ```
 
-Estilo com return em switches que devolvem valor, estilo com void em switches de instrução.
+Use o estilo com return em switches que devolvem valor. Use o estilo com void em switches de instrução.
 
 ## `satisfies` em vez de `as`
 
@@ -273,7 +273,7 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## Validação na fronteira
 
-Valide uma vez, onde o dado entra. Dentro, confie nos tipos. Veja a skill de princípio **boundary-discipline**.
+Valide uma vez, onde o dado entra. Dali para dentro, confie nos tipos. Veja o princípio **boundary-discipline**.
 
 - **Formatos de transmissão** (proto, JSON-RPC): converta com `ignoreUnknownFields`, para que mudanças compatíveis com o futuro não quebrem clientes antigos.
 - **JSON persistido:** um blob versionado, com um try/catch em volta da conversão.
@@ -281,7 +281,7 @@ Valide uma vez, onde o dado entra. Dentro, confie nos tipos. Veja a skill de pri
 
 ## Tipos derivados de esquema
 
-Quando um `.proto`, uma especificação OpenAPI, um esquema GraphQL ou uma migração de banco de dados já define uma forma, derive dos tipos gerados em vez de duplicá-los.
+Quando um `.proto`, uma especificação OpenAPI, um esquema GraphQL ou uma migração de banco de dados já define uma forma, derive dos tipos gerados. Não duplique esses tipos.
 
 ```ts
 // Don't. Duplicate shape, drifts when the schema changes.
@@ -300,7 +300,7 @@ function renderChecks(s: Pick<ChecksMessage, "totalCount" | "checks">) {
 }
 ```
 
-Recorra a `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited` e `typeof` antes de escrever uma interface nova.
+Antes de escrever uma interface nova, tente `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited` e `typeof`.
 
 ## Argumentos em objeto
 
@@ -325,4 +325,4 @@ openFile({
 });
 ```
 
-Dispense em caminhos quentes: renderização por frame, tokenizadores, parsers, qualquer coisa em um laço apertado em que o custo de alocação importa.
+Não faça isso em caminhos quentes: renderização por frame, tokenizadores, parsers, qualquer coisa em um laço apertado em que o custo de alocação importa.

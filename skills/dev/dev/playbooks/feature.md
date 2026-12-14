@@ -1,21 +1,21 @@
 ### Feature
 
-**O design é seu. Planeje, revise, verifique.** Delegue a implementação. Continue na liderança.
+**O design é responsabilidade sua. Planeje, revise, verifique.** Delegue a implementação. Continue na liderança.
 
 1. Rastreie o subsistema afetado.
-2. `architect` para a forma.
-3. Escreva o checkpoint de vazão como quatro itens na lista de tarefas. Uma dimensão que de fato não se aplica (arquivo único, sem distribuição) mantém o item com `n/a: <reason>` em vez de ser removida:
+2. Rode `architect` para definir a forma.
+3. Escreva o checkpoint de vazão como quatro itens na lista de tarefas. Se uma dimensão realmente não se aplica (arquivo único, sem distribuição), mantenha o item com `n/a: <reason>` em vez de remover o item:
    - **Primeiros passos bloqueantes.** As barreiras rodam antes da distribuição.
-   - **Frentes independentes.** Arquivos, serviços ou camadas disjuntos se paralelizam. Escritas compartilhadas se serializam.
-   - **Estado mutável compartilhado.** Por padrão, divida o alvo (a skill de princípio **separate-before-serializing-shared-state**). Serialize só por invariantes reais.
+   - **Frentes independentes.** Arquivos, serviços ou camadas que não se cruzam rodam em paralelo, no mesmo checkout (seção Isolamento). Escritas compartilhadas rodam uma depois da outra.
+   - **Estado mutável compartilhado.** Por padrão, divida o alvo (o princípio **separate-before-serializing-shared-state**). Só serialize por causa de invariantes reais.
    - **Menor decomposição segura.** Se um único worker for o melhor, diga por quê.
-4. Delegue a escrita do código a um subagente usando o seu modelo configurado de feature (padrão `opus xhigh`), com um escopo específico (caminhos de arquivo, a forma de dados nomeada e a estrutura que a organiza conforme **principle-model-the-domain**, uma máquina de estados em vez de booleanos espalhados, uma tabela ou registro em vez de ramificações, um modelo tipado em vez de suposições de forma repetidas, tudo escolhido antes de o delegado escrever lógica, e os critérios de sucesso). Escolha o nível de raciocínio de cada subagente conforme o trabalho, pela seção Subagentes. Quando a implementação admitir várias formas válidas (tratamento de erros, camada de abstração, estrutura de testes), delegue pela skill **arena**, para que os participantes exponham as alternativas e o julgamento cruzado proteja a escolha. Obrigatório: não há saída do tipo "pulei, com justificativa", e o Laziness Protocol não se sobrepõe a isto (o ganho é a separação da revisão, não as linhas economizadas). Um subagente proibido de iniciar outros cumpre isto assumindo o diff diretamente, com a mesma separação de revisão. Nada de resposta "aguardando" que espera um agente aninhado. Edições cirúrgicas; para arquivos derivados de um upstream, confira de novo contra a fonte. Leve as melhorias de primitivos compartilhados a todos os consumidores e verifique cada um. Faça commits à vontade.
-5. Verifique na superfície correspondente. "Inconclusivo" ou superfície errada não é aprovação. Sinalize.
+4. Delegue a escrita do código a um subagente usando o seu modelo configurado de feature (padrão `opus xhigh`), com um escopo específico. O escopo traz os caminhos de arquivo, a forma de dados nomeada, a estrutura que organiza essa forma conforme o princípio **model-the-domain** e os critérios de sucesso. Essa estrutura é uma máquina de estados em vez de booleanos espalhados, uma tabela ou registro em vez de ramificações, um modelo tipado em vez de suposições de forma repetidas. Escolha tudo isso antes de o delegado escrever lógica. Escolha o nível de raciocínio de cada subagente conforme o trabalho, pela seção Subagentes. Quando a implementação admitir várias formas válidas (tratamento de erros, camada de abstração, estrutura de testes), delegue pela skill **arena**. Assim os participantes mostram as alternativas e o julgamento cruzado protege a escolha. Isto é obrigatório: não existe saída do tipo "pulei, com justificativa", e o Laziness Protocol não passa por cima disto (o ganho é a separação da revisão, não as linhas economizadas). Um subagente proibido de iniciar outros cumpre isto assumindo o diff diretamente, com a mesma separação de revisão. Nada de resposta "aguardando", parada à espera de um agente aninhado. Faça edições cirúrgicas. Para arquivos derivados de um upstream, confira de novo contra a fonte. Leve as melhorias de primitivos compartilhados a todos os consumidores e verifique cada um. Faça commits à vontade na branch de trabalho.
+5. Verifique na superfície correspondente, na ordem da prova da seção Verificação. Aqui roda a camada rápida. A pesada fica para o passo 8. "Inconclusivo" ou superfície errada não é aprovação. Se acontecer, sinalize.
 6. Faça rebase em commits pequenos e ordenados. Empilhe os acompanhamentos.
-   Use a skill de princípio **sequence-verifiable-units**, construindo, verificando e commitando cada unidade pequena antes da seguinte.
-7. Se o design for contestado, `interrogate` antes de entregar.
+   Use o princípio **sequence-verifiable-units**: construa, verifique e faça commit de cada unidade pequena antes de passar para a seguinte.
+7. Se o design for contestado, rode `interrogate` antes de entregar.
 8. Rode **Opening a PR**.
 
-Trabalho acoplado pelo código (uma funcionalidade, uma migração) vai para um único dono, com o checkpoint junto. Esse dono distribui internamente depois da fase bloqueante. A distribuição no nível do pai é para fatias que produzem artefatos independentes (auditorias, investigações entre subsistemas, experimentos concorrentes). Reescreva o checkpoint nos limites de fase. Inicie um dono novo em vez de encadear interrupções.
+Trabalho acoplado pelo código (uma funcionalidade, uma migração) vai para um único dono, junto com o checkpoint. Esse dono distribui o trabalho internamente depois da fase bloqueante. A distribuição no nível do pai serve para fatias que produzem artefatos independentes (auditorias, investigações entre subsistemas, experimentos concorrentes). Reescreva o checkpoint a cada limite de fase. Inicie um dono novo em vez de encadear interrupções.
 
-**Resposta:** o que você construiu, o que escolheu e por quê, o checkpoint de vazão, as decisões em aberto. Tabelas para as alternativas de design.
+**Resposta:** o que você construiu, o que escolheu e por quê, o checkpoint de vazão e as decisões em aberto. Use tabelas para as alternativas de design.

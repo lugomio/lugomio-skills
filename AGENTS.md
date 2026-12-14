@@ -8,7 +8,6 @@ ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez e
 | Grupo | Conteúdo | Ferramentas |
 | - | - | - |
 | `skills/dev` | Fluxo de desenvolvimento: roteador, playbooks e skills que ele chama | Claude Code |
-| `skills/principles` | Um princípio por skill, com o nome `principle-<nome>` | Claude Code |
 | `skills/resources` | Skills de recurso para tarefas específicas, autocontidas | Claude Code, Codex, ChatGPT |
 
 ## Regras
@@ -36,10 +35,9 @@ ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez e
 
 ```
 skills/dev/<nome>/        skills de fluxo de desenvolvimento
-skills/principles/<nome>/ princípios
+skills/dev/dev/principles/ princípios, um arquivo por princípio, lidos pelo roteador dev
 skills/resources/<nome>/  skills de recurso
 docs/                    referência para agentes, lida sob demanda
-docs/guide/              guia de uso do fluxo de desenvolvimento, lido pela skill dev-help
 assets/icon.png          ícone do plugin
 scripts/                 validador e empacotador
 ```

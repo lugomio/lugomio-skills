@@ -8,7 +8,7 @@ skills de recurso também funcionam no Codex e no ChatGPT.
 
 ```
 skills/dev/<nome>/                fluxo de desenvolvimento (Claude Code)
-skills/principles/<nome>/         princípios, um por skill (Claude Code)
+skills/dev/dev/principles/        princípios, um arquivo cada, lidos pelo roteador dev
 skills/resources/<nome>/          skills de recurso, portáteis
 AGENTS.md, docs/                  instruções para agentes de IA
 assets/icon.png                   ícone do plugin
@@ -20,7 +20,7 @@ scripts/validate.mjs              valida skills, manifestos e dados pessoais
 scripts/package.sh                gera um .zip por skill em dist/
 ```
 
-O manifesto do Claude Code lista os três grupos. As demais ferramentas recebem só
+O manifesto do Claude Code lista os dois grupos. As demais ferramentas recebem só
 `skills/resources`.
 
 ## Criar uma skill
@@ -59,7 +59,7 @@ Para uma skill que só roda quando chamada pelo nome, desligue a ativação auto
 - termine a `description` com "Use somente quando o usuário pedir explicitamente por
   esta skill.", a única proteção nas demais ferramentas.
 
-As skills de `skills/dev` e `skills/principles` são só para o Claude Code e seguem
+As skills de `skills/dev` são só para o Claude Code e seguem
 regras próprias. O formato completo e as regras estão em [docs/skills.md](docs/skills.md).
 
 ## Instalar
