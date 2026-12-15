@@ -8,7 +8,7 @@
 | `.agents/plugins/marketplace.json` | Marketplace do Codex / ChatGPT |
 | `assets/icon.png` | Ícone: PNG quadrado, de 512 a 2048 px, até 2 MB |
 
-- `name`, `version` e `description` são iguais nos dois manifestos; o validador falha se
+- `name` e `description` são iguais nos dois manifestos; o validador falha se
   divergirem.
 - Os dois marketplaces listam o plugin `lugom` com origem `./`.
 - O manifesto do Claude Code lista os dois grupos em `skills`. Sem essa lista, o Claude
@@ -18,7 +18,9 @@
   funciona.
 - O Claude Code encontra `assets/icon.png` sozinho; o Codex/ChatGPT lê o caminho em
   `extensions.com.openai.interface` do `plugin.json`.
-- Usuários só recebem atualização quando `version` muda.
+- O manifesto do Claude Code não tem `version`. A versão é o commit, e todo push vira
+  atualização para quem instalou. O `version` do manifesto portátil só vale para o
+  Codex / ChatGPT.
 - `./scripts/package.sh` gera `dist/<skill>.zip`, só de `skills/resources`, para upload
   no ChatGPT e no Claude;
   `dist/` não é versionado.

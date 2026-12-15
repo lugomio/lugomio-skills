@@ -19,7 +19,7 @@ ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez e
 - Pergunte se a skill é automática ou manual quando o pedido não deixar claro.
 - Documentação e texto das skills em português, salvo pedido em contrário. Nomes de
   skills, playbooks e agentes em inglês.
-- Não renomeie o plugin nem o marketplace, e só altere `version` quando for pedido
+- Não renomeie o plugin nem o marketplace, e só altere o `version` do `plugin.json` da raiz quando for pedido
   publicar.
 - Não adicione dependências nem `package.json` sem pedido.
 - Não faça commit nem push sem pedido.

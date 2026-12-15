@@ -167,9 +167,14 @@ const agentsMkt = readJson('.agents/plugins/marketplace.json');
 if (portable && claude) {
   for (const k of ['name', 'version', 'description']) {
     if (!portable[k]) fail(join(root, 'plugin.json'), `campo "${k}" obrigatório`);
+  }
+  for (const k of ['name', 'description']) {
     if (portable[k] !== claude[k])
       fail(join(root, '.claude-plugin/plugin.json'), `"${k}" difere do plugin.json da raiz`);
   }
+  // Sem "version", o Claude Code usa o commit como versão e todo push vira atualização.
+  if (claude.version)
+    fail(join(root, '.claude-plugin/plugin.json'), 'não defina "version": a versão é o commit');
   for (const [path, mkt] of [
     ['.claude-plugin/marketplace.json', claudeMkt],
     ['.agents/plugins/marketplace.json', agentsMkt],

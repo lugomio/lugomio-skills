@@ -102,8 +102,8 @@ diretório de skills da ferramenta.
 
 ## Publicar uma versão
 
-Atualize `version` em `plugin.json` e em `.claude-plugin/plugin.json` (o validador exige
-que sejam iguais). Quem instalou o plugin só recebe a atualização quando a versão muda.
+No Claude Code, a versão é o commit: todo push na branch principal vira atualização.
+Para o Codex / ChatGPT, atualize `version` no `plugin.json` da raiz.
 
 ## Regras do repositório
 
