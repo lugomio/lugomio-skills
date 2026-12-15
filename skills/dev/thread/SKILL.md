@@ -12,15 +12,17 @@ As outras skills do plugin você chama pela ferramenta Skill, pelo nome `lugom:<
 
 ## O fluxo
 
-1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas.
+Primeiro veja se o atalho vale: uma mudança de poucas linhas em um arquivo e no teste dele, sem decisão em aberto. Se vale, você mesmo faz, testa e relata. Não carregue `lugom:principles` nem playbook.
+
+Fora do atalho, siga os sete passos:
+
+1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas. Chame a ferramenta Skill com `lugom:checks` antes de rodar o primeiro teste.
 2. **Feche as decisões.** Se sobrar decisão que é do usuário, chame a ferramenta Skill com `lugom:grilling`. Se a dúvida se resolve rodando algo, siga `playbooks/prototype.md` em vez de perguntar.
 3. **Defina a forma.** Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`.
 4. **Delegue.** Chame a ferramenta Skill com `lugom:swarm`. Ela corta o trabalho em fatias, inicia os workers e junta os resultados.
 5. **Revise.** Chame a ferramenta Skill com `lugom:break-it`. Um achado provado vai para um worker. Depois da correção, rode de novo o comando do achado e confirme que a falha sumiu.
 6. **Prove.** O comportamento que mudou tem de rodar de verdade, de preferência por script. Se o projeto tem uma skill `verify-<app>`, siga essa skill.
 7. **Pare e relate.** Diga o que ficou pronto, o que foi provado e o que falta. Quando o usuário disser que a tarefa terminou, siga `playbooks/opening-a-pr.md`.
-
-Uma mudança de poucas linhas em um arquivo, sem decisão em aberto, você mesmo faz. Ela pula os passos 2 a 5.
 
 Se nenhum playbook servir, siga estes sete passos.
 
@@ -49,7 +51,7 @@ Se o projeto não tem um jeito de rodar o app por script, sugira ao usuário o c
 | Responder a revisores e atualizar tickets e issues | Livre |
 | Merge, deploy, apagar dados, mensagem para fora do projeto | Sempre esperam o usuário |
 
-- **Nunca faça commit direto na branch principal.** Se você estiver nela, crie uma branch de trabalho antes do primeiro commit.
+- **Nunca faça commit direto na branch principal.** Se você estiver nela ou em uma branch de outra tarefa, crie a branch de trabalho a partir da base remota, com `git switch --no-track -c <nome> origin/<base>`. Diga no relatório o que a troca de base trouxe.
 - **Nada vai para o GitHub durante a tarefa.** Um PR aberto cedo gasta CI à toa, e PR em rascunho também dispara o CI.
 - **Não pare para perguntar o que você pode decidir.** Se a escolha se desfaz, faça a escolha, siga e diga o que escolheu. Pergunta é para decisão de produto, de preferência ou de escopo.
 - **"Não pare", "vou dormir", "rode até terminar".** Siga sem perguntas até o trabalho acabar. Em uma decisão que seria do usuário, fique com a opção que você recomendaria e anote a escolha no relatório. Essas frases não liberam push, PR nem merge.

@@ -22,21 +22,23 @@ Os comandos ficam em `.claude/rules/lugom-checks.md`, no repositório. O arquivo
 
 ```
 # Testes do projeto, usados pela skill checks do lugom.
+preparo: <comando>
 leve: <comando, com o lugar do filtro de arquivo>
 pesado: <comando>
 evidência: <como gerar e onde fica>
 limpeza do worktree: <comando>
 ```
 
+A linha `preparo` é para o projeto que gera código antes de checar, como um cliente de banco ou tipos gerados. O comando roda antes dos leves e dos pesados, sempre que a base da branch mudar.
+
 A linha `limpeza do worktree` é para o projeto em que cada worktree cria algo fora da própria pasta, como um banco. O comando roda dentro do worktree, antes de ele ser removido.
 
 Se o arquivo não existir, crie:
 
-1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver.
+1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver. Os passos de geração que o CI roda antes das checagens vão para `preparo`.
 2. Separe em leve e pesado pela tabela acima. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
-3. Mostre a proposta ao usuário e confirme antes de escrever.
-4. Escreva o arquivo. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
-5. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
+3. Escreva o arquivo sem pedir confirmação e diga no relatório o que você escolheu. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
+4. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
 
 Se você é um subagente e o arquivo não existe, não crie. Descubra o comando leve pelo repositório e diga no relatório qual você usou.
 

@@ -9,7 +9,7 @@ Olhe o diff que vai entrar no commit. Se não houver mudança pendente, olhe o d
 
 ## Áreas de foco
 
-- Comentários sobrando, comentários desnecessários ou comentários que não combinam com o estilo do arquivo
+- Comentários sobrando, comentários desnecessários ou comentários que não combinam com o estilo do arquivo. Se uma regra do projeto pedir outro estilo, a regra vence
 - Checagens defensivas ou blocos try/catch fora do normal em caminhos de código que são confiáveis
 - Casts ou anotações usados só para desligar a checagem de tipos
 - Código com muitos níveis de aninhamento, que ficaria mais simples com retornos antecipados
