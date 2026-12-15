@@ -1,7 +1,6 @@
 ---
 name: why
-description: "Use para 'por que X funciona assim', 'por que escolhemos Y', justificativa de design, regressões, postmortems ou limiares baseados em dados. Devolve uma leitura das decisões e dos prós e contras, com citações. Para comportamento em tempo de execução, use how."
-disable-model-invocation: true
+description: "Explica por que o código é como é, com as decisões, os prós e contras e as citações. Use para 'por que X funciona assim', 'por que escolhemos Y', regressões e postmortems."
 ---
 
 # Why

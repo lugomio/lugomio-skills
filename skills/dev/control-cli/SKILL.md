@@ -1,6 +1,6 @@
 ---
 name: control-cli
-description: "Monte ou adapte um aparato local para controlar, inspecionar e fazer profile de uma CLI ou TUI interativa, sem serviços externos. Use para checar a UX de uma CLI, regressões de inicialização, vazamentos de memória, travamentos, fluxos de prompt ou demos de terminal."
+description: "Monta ou adapta um aparato local para controlar, inspecionar e fazer profile de uma CLI ou TUI interativa, sem serviços externos. Use para checar a UX de uma CLI, regressões de inicialização, vazamentos de memória, travamentos, fluxos de prompt ou demos de terminal."
 ---
 
 # Control CLI

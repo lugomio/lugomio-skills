@@ -8,7 +8,11 @@ skills de recurso também funcionam no Codex e no ChatGPT.
 
 ```
 skills/dev/<nome>/                fluxo de desenvolvimento (Claude Code)
-skills/dev/dev/principles/        princípios, um arquivo cada, lidos pelo roteador dev
+skills/dev/thread/                roteador do fluxo de dev, com playbooks/
+skills/dev/principles/            princípios de engenharia, um arquivo cada
+skills/dev/swarm/                 divisão em fatias, workers em paralelo e junção
+skills/dev/architect/             tipos, assinaturas e módulos antes do código
+agents/                           agentes do plugin (worker, reviewer)
 skills/resources/<nome>/          skills de recurso, portáteis
 AGENTS.md, docs/                  instruções para agentes de IA
 assets/icon.png                   ícone do plugin

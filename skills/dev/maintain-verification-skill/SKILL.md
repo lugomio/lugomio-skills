@@ -1,39 +1,48 @@
 ---
 name: maintain-verification-skill
-description: "Passada periódica que mantém honestos a skill de verificação e o mapa de funcionalidades de um projeto: leitores de código-fonte em paralelo, um por funcionalidade, uma sessão ao vivo que conduz toda funcionalidade, e no máximo um PR de correções provadas. Use com /maintain-verification-skill ou 'audite a skill de verificação'."
+description: "Revisa a skill de verificação de um projeto e o mapa de funcionalidades dela: confere cada funcionalidade no código e ao vivo, e corrige o que ficou desatualizado. Use com /lugom:maintain-verification-skill."
 disable-model-invocation: true
 ---
 
 # Maintain a verification skill
 
-Um mapa de funcionalidades começa a ficar errado no momento em que o app muda. Esta skill é o ciclo de manutenção de uma skill gerada por `/create-verification-skill` (ou de qualquer skill de verificação local do projeto que tenha um mapa de funcionalidades). A unidade de rigor é a funcionalidade, não cada frase. Cubra todo arquivo de funcionalidade a partir do código-fonte e exercite toda funcionalidade ao vivo. Você não precisa levar cada marcador ao terminal.
+Um mapa de funcionalidades envelhece assim que o app muda. Esta skill é a revisão de uma skill gerada pela `lugom:create-verification-skill`, ou de qualquer skill de verificação do projeto que tenha um mapa de funcionalidades. A unidade de rigor é a funcionalidade, não cada frase: cubra todo arquivo de funcionalidade pelo código e exercite toda funcionalidade ao vivo, sem conferir cada item no terminal.
 
 ## Resultados
 
-Escolha um, e diga qual:
+Escolha um e diga qual:
 
-- **clean**: toda funcionalidade teve cobertura de código-fonte e ao vivo, e não há nada que valha entregar. Sem branch, sem PR.
-- **changed**: um PR entrega correções provadas de documentação, de aparato ou de mapa.
-- **blocked**: não deu para terminar a cobertura, ou não deu para entregar com segurança uma correção provada. Diga exatamente o que bloqueou.
+- **limpo**: toda funcionalidade teve cobertura pelo código e ao vivo, e nada precisou de correção. Não há commit.
+- **alterado**: as correções provadas do texto, do aparato ou do mapa estão em commits na branch de trabalho.
+- **bloqueado**: a cobertura não terminou, ou uma correção provada não pôde entrar com segurança. Diga exatamente o que bloqueou.
 
-## Escopo de edição
+## O que você pode editar
 
-Edite só o diretório da própria skill de verificação (o SKILL.md dela, features/ e os scripts de aparato que são dela). Nunca edite código de produto durante uma execução. Quando o mapa descreve um comportamento que o app não tem mais, isso é uma de duas coisas. Ou é deriva de documentação, e você conserta o mapa. Ou é uma regressão de produto, e você relata a regressão. Não esconda a regressão mudando a documentação.
+Edite só a pasta da skill de verificação: o `SKILL.md`, a pasta `features/` e os scripts de aparato que são dela. Nunca edite o código do produto durante a revisão. Quando o mapa descreve um comportamento que o app não tem mais, há dois casos. Se o mapa ficou para trás, corrija o mapa. Se o produto regrediu, relate a regressão e não esconda a regressão no texto.
 
-## Passada
+## A passada
 
-0. **Localize o alvo.** Encontre a skill de verificação que você vai manter. É a skill local do projeto cujo corpo tem seções de iniciar e de conduzir e um mapa de funcionalidades (normalmente `.claude/skills/verify-*/`). Se houver vários candidatos, pergunte qual. Se não houver nenhum, pare e indique `/create-verification-skill`. Não invente um alvo.
+0. **Ache o alvo.** Procure a skill de verificação do projeto: a skill local que tem as seções **Launch** e **Drive** e um mapa de funcionalidades. Ela costuma ficar em `.claude/skills/verify-*/`. Se houver várias, pergunte qual. Se não houver nenhuma, pare e sugira ao usuário o comando `/lugom:create-verification-skill`. Não invente um alvo.
 
-1. **Higiene do índice.** Leia o README do mapa de funcionalidades e liste os arquivos irmãos dele. Conserte entradas faltando, sobrando, duplicadas ou mortas. Faça isso de um jeito leve, sem gerar inventário.
+1. **Arrume o índice.** Leia o README do mapa e liste os arquivos ao lado dele. Corrija as entradas que faltam, as que sobram, as duplicadas e as mortas. É um passo leve. Não gere um inventário.
 
-2. **Onda de código-fonte.** Use um subagente só de leitura para cada arquivo de funcionalidade, e inicie todos ao mesmo tempo. Cada subagente explica "como funciona esta funcionalidade voltada ao usuário?" a partir do código-fonte. Ele aponta, com citações, onde a documentação provavelmente derivou. Ele devolve uma receita curta de verificação ao vivo. Os subagentes filhos nunca conduzem o app e nunca editam arquivos. Forma do retorno: resumo da funcionalidade / pontos de entrada no código-fonte / deriva provável ou nenhuma / uma receita.
+2. **Leia o código.** Inicie um subagente só de leitura para cada arquivo de funcionalidade, todos na mesma mensagem. Cada um explica, pelo código, como aquela funcionalidade funciona para o usuário. Ele aponta, com citações, onde o texto do mapa parece desatualizado e devolve uma receita curta para conferir ao vivo. Esses subagentes nunca controlam o app e nunca editam arquivos. O retorno tem quatro partes: o resumo da funcionalidade, os pontos de entrada no código, o que parece desatualizado (ou nada) e uma receita.
 
-3. **Reconcilie.** Confirme que todo arquivo de funcionalidade tem um resumo devolvido. Junte as receitas que se sobrepõem no menor número prático de estados do app. Confira por amostragem a deriva citada. Não prove de novo as afirmações limpas. Olhe as mudanças recentes atrás de superfícies voltadas ao usuário que faltam no mapa. Só diga que uma superfície falta no mapa quando você tiver um caminho concreto no código-fonte.
+3. **Junte.** Todo arquivo de funcionalidade tem um resumo devolvido. Junte as receitas que se sobrepõem no menor número de estados do app que der. Confira por amostra o que foi apontado como desatualizado. Não prove de novo o que está limpo. Olhe as mudanças recentes do repositório à procura de funcionalidades que faltam no mapa. Só diga que uma falta com um caminho concreto no código.
 
-4. **Passada ao vivo.** Ela é obrigatória mesmo quando o código-fonte parece limpo. O coordenador é dono de toda a condução. Siga o modelo de inicialização da própria skill de verificação: para servidores e UIs, uma instância de vida longa conduzida em série; para CLIs de vida curta, uma sessão nova e isolada por condução. Quem decide isso é a seção Launch da skill, não esta. Exercite toda funcionalidade pelo menos uma vez. Mantenha três invariantes durante a passada inteira, qualquer que seja a falha. (1) Nunca conduza uma instância cuja saúde você não checou desde a última vez em que ela fez algo surpreendente. Rode o doctor antes da primeira condução. Rode o doctor em cada sessão nova, onde as sessões são a unidade. Rode o doctor de novo depois de qualquer condução que falhou. Onde o doctor não enxerga a falha (um estado de UI travado em um processo saudável), volte a um estado conhecido ou reinicie. Não siga em frente torcendo para dar certo. (2) A evidência capturada até aqui sobrevive a toda limpeza. Cheque isso no local nomeado, não presuma. (3) Nada que uma condução iniciou vive além da utilidade dela. Limpe o resíduo de iterações que falharam, esteja a sessão travada, encerrada ou compartilhada. Para uma instância compartilhada, limpe o resíduo, não a instância. Uma falha do doctor causada por deriva da skill é deriva. Conserte essa deriva dentro do escopo de edição e tente de novo uma vez, reiniciando o que o conserto invalidou e nada mais. Só depois disso chame a passada de `blocked`. Uma funcionalidade que não pode ser alcançada só é `verified-unreachable` se você tiver o pré-requisito concreto (autenticação, direito de acesso, sistema operacional, estado externo) e a rota que você tentou. Se o mapa omite esse pré-requisito, isso é deriva. Todo conserto de aparato que vier da triagem é conduzido de novo ao vivo antes de ser entregue. O encerramento final acontece depois da última condução da execução, incluindo essas novas provas. Assim nada vive além da execução (a evidência fica, conforme a skill).
+4. **Passe ao vivo.** Este passo é obrigatório mesmo quando o código parece limpo. Quem controla o app é você, e não os subagentes. Siga o modelo de inicialização da própria skill de verificação: uma instância de vida longa, controlada em série, para servidores e interfaces, ou uma sessão isolada nova a cada execução, para CLIs de vida curta. Quem decide é a seção **Launch** da skill, não esta. Exercite cada funcionalidade pelo menos uma vez. Mantenha três regras durante toda a passada, seja qual for a falha:
+   - Nunca controle uma instância que você não checou desde a última vez que ela fez algo inesperado. Rode a checagem de saúde antes da primeira execução, em cada sessão nova e de novo depois de qualquer execução que falhou. Quando a checagem não enxerga a falha, como uma tela travada em um processo saudável, volte a um estado conhecido ou reinicie.
+   - A evidência capturada sobrevive a toda limpeza. Confira no local indicado, sem presumir.
+   - Nada que uma execução iniciou continua vivo depois de deixar de ser útil. Limpe o que uma tentativa falha deixou, com a sessão travada, encerrada ou compartilhada. Em uma instância compartilhada, limpe o resíduo e não a instância.
 
-5. **Triagem.** Se a descrição do ponto de vista do usuário está errada ou faltando, é deriva de documentação. Conserte. Se o comportamento funciona mas o aparato não consegue conduzir esse comportamento, é lacuna de aparato. Conserte. Um conserto de aparato segue a mesma regra de helpers da geração (scripts executáveis, forma de chamar documentada no corpo da skill). Se o comportamento do app está quebrado de verdade, é lacuna de produto. Registre a lacuna para o usuário e deixe a lacuna fora deste PR.
+   Uma checagem de saúde que falha porque a skill ficou desatualizada é um texto desatualizado. Corrija dentro do que você pode editar e tente mais uma vez, reiniciando só o que a correção invalidou. Só depois disso dê a passada como bloqueada.
 
-6. **Entregue ou pare.** Para changed: um PR de correções provadas, se o usuário pediu o PR. Sem pedido, deixe as correções na árvore de trabalho e diga o que ficou pronto. Antes de abrir o PR ou de relatar, releia todo arquivo alterado. Para clean ou blocked: sem PR. Relate o resultado e a cobertura com honestidade.
+   Uma funcionalidade que você não consegue alcançar só conta como verificada e inalcançável com o pré-requisito concreto (autenticação, permissão, sistema operacional, estado externo) e o caminho que você tentou. Se o mapa não cita esse pré-requisito, o mapa está desatualizado.
 
-Mantenha notas curtas da execução (funcionalidades cobertas, pré-requisitos inalcançáveis, deriva confirmada, resultado) em um local de rascunho. Não faça commit dessas notas.
+   Toda correção de aparato que sair da triagem roda de novo ao vivo antes de entrar. O encerramento final acontece depois da última execução, incluindo essas repetições. Nada sobrevive à passada, exceto a evidência.
+
+5. **Faça a triagem.** Uma descrição errada ou ausente do ponto de vista do usuário é texto desatualizado: corrija. Um comportamento que funciona e o aparato não consegue controlar é uma lacuna do aparato: corrija, com os scripts executáveis e o jeito de chamar cada um escrito no corpo da skill. Um comportamento do app que está quebrado de verdade é uma falha do produto: anote para o usuário e deixe fora das correções.
+
+6. **Entregue ou pare.** Se o resultado for alterado, releia cada arquivo que mudou e faça commit das correções provadas na branch de trabalho, nunca na principal. Push e PR esperam o pedido do usuário. Se for limpo ou bloqueado, não há commit: relate o resultado e a cobertura com honestidade.
+
+Guarde notas curtas da passada em uma pasta de rascunho: as funcionalidades cobertas, os pré-requisitos das inalcançáveis, o que estava desatualizado e o resultado. Não faça commit dessas notas.

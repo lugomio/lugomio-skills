@@ -1,12 +1,11 @@
 ---
 name: check-benchmark
-description: "Confira uma medição de desempenho antes de relatar o número ou de agir com base nele: limitador, ajuste, limites, erros, repetibilidade, relevância e se o trabalho aconteceu de verdade. Use ao rodar um benchmark ou ao relatar um ganho de velocidade ou uma regressão que você mediu."
-disable-model-invocation: true
+description: "Confere uma medição de desempenho antes de você relatar o número ou agir com base nele. Use ao rodar um benchmark ou ao relatar um ganho de velocidade ou uma regressão que você mediu."
 ---
 
 # Check benchmark
 
-Use isto sempre que você produzir um número de desempenho: o antes e depois de um PR, uma alegação de regressão, um aparato de otimização de métrica, ou a escolha de uma biblioteca ou configuração. Responda a cada pergunta com evidência de uma execução. Palpite sobre o código não serve como resposta.
+Use isto sempre que você produzir um número de desempenho: o antes e depois de um PR, uma alegação de regressão, ou a escolha de uma biblioteca ou configuração. Responda a cada pergunta com evidência de uma execução. Palpite sobre o código não serve como resposta.
 
 Se o usuário pediu só uma estimativa rápida, uma execução basta. Mesmo assim, cheque as perguntas 4 e 7 e diga que foi uma execução só. Pule o resto, a não ser que essa execução pareça errada. Uma escolha entre opções nunca é uma estimativa rápida.
 
@@ -31,9 +30,8 @@ Se o usuário pediu só uma estimativa rápida, uma execução basta. Mesmo assi
 - Comece pelo veredito: mais rápido, mais lento, sem diferença mensurável ou inconclusivo.
 - Dê o número com a unidade, a quantidade de execuções, a faixa e o limitador. Por exemplo, "p50 41 ms → 33 ms, mediana de 7 execuções por lado, faixa de 32 a 35 ms depois, limitado pelo parsing de JSON em um núcleo."
 - Diga que o veredito é inconclusivo em três casos: você alega uma diferença mas não consegue dizer qual é o limitador, um lado rodou sem ajuste, ou você não pôde checar as perguntas 4 e 7. Diga o que ficou faltando.
-- No corpo de um PR, deixe um número principal só. Ponha as execuções, a faixa e a evidência do limitador em um artefato ou arquivo de notas, e coloque o link.
+- No corpo de um PR, deixe um número principal só. Coloque as execuções, a faixa e a evidência do limitador em um artefato ou arquivo de notas, e coloque o link.
 
 ## Outro material de desempenho
 
 - Confira a linha de base do playbook **Perf issue** antes que o playbook planeje a partir dela. Confira também cada número que vier depois.
-- Confira o aparato do playbook **Optimize metric** antes que ele seja congelado. Depois de congelado, o aparato passa a imprimir as contagens de erros e de trabalho. Assim cada decisão de manter ou reverter já checa as perguntas 4 e 7 de graça.

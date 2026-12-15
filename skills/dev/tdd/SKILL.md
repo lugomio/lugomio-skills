@@ -1,42 +1,65 @@
 ---
 name: tdd
-description: "Use só quando o usuário pedir explicitamente TDD, um teste que falha ou um teste de regressão, OU quando o bug tiver um alvo de teste local que é óbvio e barato. Não use quando o caminho de teste for incerto, caro, pesado em integração ou não tiver sido pedido."
-disable-model-invocation: true
+description: "Escreve o teste que falha antes do código: um teste por comportamento decidido, sempre leve e pela interface pública. Use ao implementar lógica nova, corrigir um bug ou começar um refactor. Não use para aparência, código que só liga uma peça a outra ou configuração."
 ---
 
-# TDD Bug Fix
+# TDD
 
-Quando você for corrigir um bug que tem um caminho de teste claro e barato, transforme o comportamento quebrado em algo executável antes de mudar o código de produção. O objetivo é um teste de regressão focado, que falha antes da correção e passa depois dela.
+O teste vem antes do código. Ele falha, você escreve o código, ele passa. O objetivo são poucos testes, todos rápidos, cada um preso a um comportamento que alguém decidiu.
 
-Não force um teste quando ele for impraticável. Não escreva o teste novo se o teste disponível exigir uma montagem grande de aparato, mocks frágeis, infraestrutura lenta de ponta a ponta, estado que só existe em produção, passos de reprodução vagos ou muita mexida em fixtures que não têm relação com o bug. Nesses casos, use a verificação útil mais próxima.
+## Quando escrever um teste
 
-## Fluxo
+| Situação | O que fazer |
+| - | - |
+| Lógica nova: regra, cálculo, estado | Um teste por comportamento decidido, escrito antes do código |
+| Bug | A reprodução que falha vem antes da correção. Teste se for barato, script se não for |
+| Refactor | Um teste que fixa o comportamento atual, antes de mexer |
+| Aparência, código que só liga uma peça a outra, configuração | Sem teste. A prova é rodar e guardar evidência |
 
-1. **Entenda o bug.** Identifique o comportamento pretendido, o comportamento atual, o caminho afetado e a menor reprodução que dá para observar.
-2. **Escolha a checagem executável mais estreita.** Prefira o teste de unidade, de componente, de integração ou de regressão mais próximo que já é usado para aquele caminho de código. Se não houver um caminho de teste prático e óbvio, não crie um do zero só para cumprir o fluxo.
-3. **Escreva primeiro o teste que falha.** Adicione o menor teste focado que teria pegado o bug. O teste deve codificar o comportamento pretendido, não copiar a implementação atual.
-4. **Rode o teste novo antes de corrigir.** Confirme que ele falha pela razão pretendida. Se ele passar, ou se falhar por uma razão que não tem relação com o bug, corrija o teste ou a reprodução antes de editar a implementação.
-5. **Corrija o bug.** Faça a menor mudança de produção que satisfaz o comportamento pretendido, sem quebrar os contratos vizinhos.
-6. **Rode de novo o teste de regressão.** Confirme que o teste agora passa. Rode também a camada rápida. A suíte pesada não faz parte deste ciclo.
+Os comportamentos vêm das decisões já tomadas: a entrevista, o briefing ou o relato do bug. Não invente casos além deles e não pergunte de novo o que já foi decidido.
 
-## Se um teste que falha for impraticável
+Se o briefing traz a lista de comportamentos que viram testes, teste só esses. Se a lista vier vazia, não escreva teste e prove rodando.
 
-Use no lugar a checagem de regressão executável mais próxima: um script direcionado, um comando de reprodução manual, automação de navegador, comparação de snapshot, asserção sobre log ou uma checagem de integração focada.
+## O ciclo
 
-É melhor não ter teste novo do que ter um teste ruim. Um teste que só prova o que se vê olhando a tela também não vale o custo. Para aparência, use uma captura de tela como evidência. Um teste é ruim quando testa sobretudo mocks, codifica detalhes da implementação atual, depende de tempo ou de estado global que não tem relação com o bug, precisa de infraestrutura cara para uma correção pequena, ou seria apagado logo depois de provar a correção.
+1. **Escolha um comportamento.** Um só por ciclo.
+2. **Escreva o teste que falha.** Ele diz o comportamento pretendido, com uma entrada concreta.
+3. **Rode o teste antes de escrever o código.** Confirme que ele falha pelo motivo certo. Se ele passar, ou falhar por outro motivo, conserte o teste primeiro.
+4. **Escreva só o código que faz o teste passar.** Não adiante o próximo teste nem funcionalidade que ninguém pediu.
+5. **Rode de novo.** O teste passa, e os testes leves dos arquivos que você mudou continuam verdes.
+6. **Repita** com o próximo comportamento.
+
+Não escreva todos os testes primeiro e todo o código depois. Um teste, um pedaço de código, e o próximo teste aprende com o anterior.
+
+Refatorar não faz parte do ciclo. Com os testes verdes, a limpeza do que você escreveu é da skill `lugom:deslop`, antes do commit.
+
+## Testes baratos
+
+- **Todo teste novo é leve.** Ele roda em segundos e não sobe app, banco nem navegador. Se o comportamento só dá para testar subindo algo, o teste é pesado: diga por que ele vale o custo, ou use um script de reprodução no lugar.
+- **Use o tipo de teste que o projeto já tem naquele trecho.** Não crie uma estrutura de teste nova ao lado de uma que já existe.
+- **Teste pela interface pública.** Use o que quem chama o código consegue ver: retorno, erro, estado que dá para ler de volta, efeito em um sistema externo. Não teste funções internas.
+- **O valor esperado vem de fora do código.** Um valor conhecido, um exemplo feito à mão, a decisão do usuário. Um teste que recalcula o resultado do mesmo jeito que o código passa sempre e não prova nada.
+- **Mock só na fronteira, e fiel.** O mock devolve o que a dependência real devolveria. Tire esse comportamento de uma resposta gravada, da documentação ou dos tipos da dependência.
+- **Teste que não pega nada sai.** Quebre o comportamento de propósito. Se o teste continua passando, apague ou reescreva o teste.
+
+## Quando o teste não compensa
+
+Não force um teste quando ele exige uma montagem grande, mocks frágeis, infraestrutura lenta ou estado que só existe em produção. Use a checagem executável mais próxima: um script direcionado, um comando de reprodução, automação de navegador ou uma asserção sobre log.
+
+É melhor não ter teste novo do que ter um teste ruim.
 
 ## Salvaguardas
 
-- Não mude testes só para que eles batam com uma implementação errada.
-- Não enfraqueça asserções que já existem, a menos que o comportamento esperado tenha mudado de verdade e a razão esteja clara.
-- Mantenha o teste de regressão focado no bug. Evite mexer muito em fixtures ou aumentar a cobertura de coisas que não têm relação com o bug.
-- Se o bug for intermitente, deixe o teste determinístico onde for possível e documente o sinal que o teste está travando.
-- Se o bug mostrar uma classe mais ampla de falhas, entregue primeiro o caminho de regressão focado. Depois considere cobertura adicional para os casos irmãos.
+- Não mude um teste só para ele bater com uma implementação errada.
+- Não enfraqueça uma asserção que já existe, a menos que o comportamento esperado tenha mudado de verdade.
+- Mantenha o teste focado no comportamento. Não mexa em fixtures que não têm relação com ele.
+- Se o bug for intermitente, deixe o teste determinístico onde der e diga qual sinal ele trava.
+- Se o bug mostrar uma classe maior de falhas, entregue primeiro o teste do caso que você tem. Diga no relato quais casos vizinhos ficaram sem cobertura.
 
-## Resposta final
+## Relato
 
 Relate a evidência, não só o resultado:
 
-- Diga qual teste ou checagem executável falhava antes e qual falha ele produziu.
-- Diga qual execução de teste passa depois e qual validação vizinha você fez, se fez alguma.
-- Se não deu para demonstrar a falha anterior, diga por quê e descreva a checagem de regressão mais próxima que você usou no lugar.
+- qual teste falhava antes e com qual falha;
+- qual execução passa depois;
+- se não deu para mostrar a falha antes, o porquê e qual checagem você usou no lugar.

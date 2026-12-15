@@ -1,0 +1,76 @@
+# Filosofia das skills de dev
+
+Vale para tudo em `skills/dev`. As skills de `skills/resources` não seguem este arquivo.
+
+Toda skill, playbook ou princípio de dev respeita as regras abaixo. Se uma mudança contraria
+uma delas, pare e pergunte ao usuário antes de escrever.
+
+## Como o trabalho anda
+
+1. **A melhor spec é o código.** Não escrevemos spec, ticket nem documento de plano. O que
+   fica registrado é o código, os commits e a descrição do PR. A única exceção é a lista de
+   fases do playbook Large change, que guarda só as fases e some no último PR.
+2. **Entrevista primeiro, protótipo depois.** Decisão que é do usuário se resolve com
+   perguntas, sempre com uma resposta recomendada. Dúvida que dá para resolver rodando algo
+   vira protótipo, não pergunta.
+3. **O usuário entra só nos pontos cruciais.** São as decisões da entrevista, o aviso de que
+   a tarefa terminou e o merge. No meio, quem carrega o trabalho é o modelo.
+4. **Um roteador na frente.** O fluxo de dev começa em `/lugom:thread`. Toda skill também pode
+   ser chamada direto.
+
+## Quando o usuário é chamado
+
+| Ação | Regra |
+| - | - |
+| Ler e consultar: código, documentação, web, tickets, PRs, logs | Livre |
+| Trabalho local que se desfaz: código, testes, commits em branch de trabalho | Livre |
+| Push e abertura do PR | Só quando o usuário disser que a tarefa terminou |
+| Commits de correção em um PR já aberto, respostas a revisores, tickets e issues | Livre |
+| Merge, deploy, apagar dados, mensagem para fora do projeto | Sempre esperam o usuário |
+
+Durante a tarefa, nada vai para o GitHub. Um PR aberto cedo gasta CI à toa, e PR em rascunho
+também dispara o CI. O PR abre uma vez, pronto para revisão.
+
+## Como as skills são montadas
+
+5. **Skills modulares.** Cada skill funciona sozinha e é dona das próprias regras. Uma regra
+   mora em um lugar só.
+6. **Menção é uma ordem.** Uma skill chama outra pela ferramenta Skill ("Chame a ferramenta
+   Skill com `lugom:tdd`"). Nunca por link para um arquivo dentro da pasta de outra skill.
+7. **Vira skill o que tem um segundo usuário.** Entrevista, revisão, TDD e princípios são skills,
+   porque o usuário e os subagentes também usam. Playbooks são arquivos do roteador, porque
+   só ele usa.
+8. **Feito para o Claude Desktop.** Use os recursos nativos sempre que ajudarem: perguntas
+   com opções, artefatos, visualização no chat, lista de tarefas, subagentes.
+9. **Nada de stack nem de onde roda.** As skills falam só de fluxo. Não citam linguagem,
+   framework, plataforma, nuvem nem máquina.
+10. **Estrutura vale mais que regra escrita.** O que um script, um lint ou um teste consegue
+    garantir não vira frase em `AGENTS.md` nem em skill.
+
+## Subagentes
+
+11. **Modelo forte pensa, modelo barato implementa.** A thread planeja, revisa e junta. Os
+    subagentes escrevem o código. Não usamos vários modelos disputando a mesma tarefa.
+12. **Subagente que escreve trabalha em um worktree.** Sempre. Isso inclui o revisor, que
+    escreve reproduções. Quem só lê ou mede fica no checkout atual.
+13. **A thread junta.** Ela une os branches dos subagentes, resolve os conflitos e roda os
+    testes leves do conjunto.
+14. **Contrato antes, dependência em sequência.** A thread escreve as interfaces e os tipos
+    antes de iniciar os subagentes. Uma fatia que precisa de outra começa depois que a outra
+    entrou na branch de trabalho.
+
+## Prova
+
+15. **Provar no artefato real.** Teste passando não é prova. O comportamento que mudou tem de
+    rodar de verdade, de preferência por script.
+16. **Testes em duas velocidades.** Os leves rodam junto com o desenvolvimento, a cada
+    mudança. Os pesados rodam uma vez, quando a tarefa termina, antes do PR. A divisão é pelo
+    custo de rodar, não pelo tipo do teste. A tabela fica na skill `checks`.
+17. **As decisões da entrevista viram os testes.** Só as que são regra, cálculo ou estado.
+    Aparência, configuração e código que só liga uma peça a outra se provam rodando. A tabela
+    fica na skill `tdd`.
+18. **Testes baratos.** Todo teste novo é leve. Se precisa subir app ou banco, vai para a
+    camada pesada e precisa de justificativa. Teste pela interface pública, com entrada
+    concreta. Um teste que continua passando quando o comportamento quebra é apagado.
+19. **Revisão por quem não escreveu.** Revisores novos tentam quebrar a mudança, cada um por
+    um ângulo. Só vale o achado que vem com um comando que mostra a falha.

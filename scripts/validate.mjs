@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Valida skills, manifestos e ausência de dados pessoais/segredos. Sem dependências.
+// Valida skills, agentes, ligações entre as peças, manifestos e ausência de dados
+// pessoais/segredos. Sem dependências.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,7 @@ const skillsDir = join(root, 'skills');
 const isDir = (path) => statSync(path).isDirectory();
 const seen = new Map();
 let count = 0;
+const skillDirs = [];
 
 for (const entry of existsSync(skillsDir) ? readdirSync(skillsDir) : []) {
   if (entry === '.gitkeep' || GROUPS.includes(entry)) continue;
@@ -49,6 +51,7 @@ for (const group of GROUPS) {
   }
   for (const dir of readdirSync(groupDir).filter((d) => isDir(join(groupDir, d)))) {
     count += 1;
+    skillDirs.push(join(groupDir, dir));
     const file = join(groupDir, dir, 'SKILL.md');
     if (!existsSync(file)) {
       fail(join(groupDir, dir), 'falta SKILL.md');
@@ -89,6 +92,60 @@ for (const group of GROUPS) {
       fail(file, 'skill manual sem agents/openai.yaml com "allow_implicit_invocation: false"');
     if (manualOpenai && !manualClaude)
       fail(file, 'agents/openai.yaml desliga a ativação automática, mas falta "disable-model-invocation: true"');
+  }
+}
+
+// --- Agentes ---
+const agentsDir = join(root, 'agents');
+const agentNames = new Set();
+for (const f of existsSync(agentsDir) ? readdirSync(agentsDir).filter((x) => x.endsWith('.md')) : []) {
+  const file = join(agentsDir, f);
+  const fm = parseFrontmatter(readFileSync(file, 'utf8'));
+  if (!fm) {
+    fail(file, 'frontmatter YAML ausente ou malformado');
+    continue;
+  }
+  if (fm.name !== f.slice(0, -3)) fail(file, `"name" (${fm.name}) deve ser igual ao nome do arquivo`);
+  if (!fm.description) fail(file, 'campo "description" obrigatório');
+  if (seen.has(fm.name)) fail(file, `"name" repetido: já existe a skill ${fm.name}`);
+  agentNames.add(fm.name);
+}
+
+// --- Ligações entre as peças ---
+// Toda menção lugom:<nome> aponta para uma skill ou um agente que existe, todo arquivo
+// citado dentro de uma skill existe, e todo script de skill é executável.
+function mdFiles(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry);
+    if (isDir(path)) return mdFiles(path);
+    return entry.endsWith('.md') ? [path] : [];
+  });
+}
+const known = new Set([...seen.keys(), ...agentNames]);
+function checkMentions(file) {
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/lugom:([a-z0-9]+(?:-[a-z0-9]+)*)/g))
+    if (!known.has(m[1])) fail(file, `menção a lugom:${m[1]}, que não é skill nem agente`);
+  return text;
+}
+for (const file of [...mdFiles(agentsDir), ...mdFiles(join(root, 'docs')), join(root, 'README.md'), join(root, 'AGENTS.md')])
+  if (existsSync(file)) checkMentions(file);
+for (const skillDir of skillDirs) {
+  for (const file of mdFiles(skillDir)) {
+    const text = checkMentions(file);
+    const cited = [
+      ...text.matchAll(/`((?:scripts|playbooks|references)\/[^`\s<>]+)`/g),
+      ...text.matchAll(/\]\(((?:scripts|playbooks|references)\/[^)\s]+)\)/g),
+    ];
+    for (const m of cited)
+      if (!existsSync(join(skillDir, m[1])) && !existsSync(join(dirname(file), m[1])))
+        fail(file, `cita ${m[1]}, que não existe na pasta da skill`);
+  }
+  const scripts = join(skillDir, 'scripts');
+  for (const entry of existsSync(scripts) ? readdirSync(scripts) : []) {
+    const path = join(scripts, entry);
+    if (!isDir(path) && !(statSync(path).mode & 0o111)) fail(path, 'script sem permissão de execução');
   }
 }
 
@@ -166,4 +223,4 @@ if (errors.length) {
   console.error(errors.map((e) => `✖ ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`✔ ${count} skill(s) e manifestos válidos; nenhum dado pessoal ou segredo encontrado`);
+console.log(`✔ ${count} skill(s), ${agentNames.size} agente(s) e manifestos válidos; nenhum dado pessoal ou segredo encontrado`);

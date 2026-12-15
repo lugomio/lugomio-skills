@@ -29,13 +29,18 @@ ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez e
 | Tarefa | Arquivo |
 | - | - |
 | Criar ou editar uma skill | [docs/skills.md](docs/skills.md) |
+| Criar ou editar qualquer coisa em `skills/dev` | [docs/dev.md](docs/dev.md), além de `docs/skills.md` |
 | Mexer em manifestos, versão ou ícone | [docs/plugin.md](docs/plugin.md) |
 
 ## Estrutura
 
 ```
 skills/dev/<nome>/        skills de fluxo de desenvolvimento
-skills/dev/dev/principles/ princípios, um arquivo por princípio, lidos pelo roteador dev
+skills/dev/thread/       roteador do fluxo de dev, com playbooks/
+skills/dev/principles/   princípios de engenharia, um arquivo cada
+skills/dev/swarm/        divisão em fatias, workers em paralelo e junção
+skills/dev/architect/    tipos, assinaturas e módulos antes do código
+agents/                  agentes do plugin (worker, reviewer)
 skills/resources/<nome>/  skills de recurso
 docs/                    referência para agentes, lida sob demanda
 assets/icon.png          ícone do plugin

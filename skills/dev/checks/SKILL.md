@@ -1,0 +1,72 @@
+---
+name: checks
+description: "Roda os testes do projeto em duas velocidades: os leves a cada mudança e os pesados uma vez, com carimbo, quando a tarefa termina. Use sempre que for rodar lint, checagem de tipos ou testes, e para definir quais comandos de teste o projeto usa."
+---
+
+# Checks
+
+Os testes rodam em duas velocidades. A divisão é pelo custo de rodar, não pelo tipo do teste.
+
+| | Leve | Pesado |
+| - | - | - |
+| Precisa subir algo | Nada | App, banco, navegador ou aparelho |
+| Duração | Segundos, até cerca de um minuto | Minutos ou horas |
+| Escopo | Só os arquivos que mudaram | O projeto inteiro |
+| Exemplos | Lint, tipos, testes de unidade | Integração, ponta a ponta, suíte completa |
+
+Um teste de unidade que demora dez minutos é pesado.
+
+## Os comandos do projeto
+
+Os comandos ficam em `.claude/rules/lugom-checks.md`, no repositório. O arquivo tem esta forma:
+
+```
+# Testes do projeto, usados pela skill checks do lugom.
+leve: <comando, com o lugar do filtro de arquivo>
+pesado: <comando>
+evidência: <como gerar e onde fica>
+limpeza do worktree: <comando>
+```
+
+A linha `limpeza do worktree` é para o projeto em que cada worktree cria algo fora da própria pasta, como um banco. O comando roda dentro do worktree, antes de ele ser removido.
+
+Se o arquivo não existir, crie:
+
+1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver.
+2. Separe em leve e pesado pela tabela acima. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
+3. Mostre a proposta ao usuário e confirme antes de escrever.
+4. Escreva o arquivo. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
+5. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
+
+Se você é um subagente e o arquivo não existe, não crie. Descubra o comando leve pelo repositório e diga no relatório qual você usou.
+
+## Testes leves
+
+Rodam junto com o desenvolvimento, a cada mudança. Qualquer agente que escreve código roda.
+
+- Rode só para os arquivos que você mudou.
+- Depois de juntar o trabalho de vários agentes, rode para todos os arquivos que a branch de trabalho mudou em relação à base.
+- Uma unidade de trabalho só termina com os leves verdes.
+- Se o comando leve demorar mais de um minuto, diga isso no relatório, com o tempo. É sinal de que um teste precisa ir para os pesados.
+
+## Testes pesados
+
+Rodam uma vez, quando o usuário diz que a tarefa terminou, antes do push.
+
+- Só a conversa principal roda os pesados. Um subagente nunca roda.
+- Nunca rode os pesados para ver se o trabalho está pronto. No meio do trabalho, pronto quer dizer leves verdes e o comportamento que mudou rodando de verdade.
+- Rode sempre pelo script `scripts/heavy-check.sh run -- <comando>`, na pasta desta skill. Se o comando tiver `&&` ou pipe, passe `bash -c '<comando>'`.
+
+O script grava um carimbo do conteúdo que passou, com a duração da execução. Diga a duração no relatório. Se o código não mudou desde o último carimbo, ele avisa e não roda de novo. Ele também deixa só uma execução pesada rodar por vez na máquina. As outras esperam na fila. Para só consultar o carimbo, use `scripts/heavy-check.sh status -- <comando>`.
+
+**Quando falha.** Conserte e rode de novo só os testes que falharam. Quando eles passarem, rode os pesados inteiros mais uma vez pelo script. É essa execução que grava o carimbo.
+
+**Medição.** Quando o número que você está medindo só sai dos testes pesados, eles rodam a cada medição. Use o script do mesmo jeito, para as medições não rodarem ao mesmo tempo.
+
+## Teste intermitente
+
+Se um teste falhar sem relação com a sua mudança, rode esse teste mais uma vez. Se ele passar, é intermitente: diga no relatório qual teste é, em uma linha, e siga. Não conserte e não desligue o teste.
+
+## Não afrouxe a barra
+
+Um teste que falha se resolve consertando o código ou consertando o teste que está errado. Nunca pule um teste, desligue uma regra de lint, suprima um aviso nem baixe um limite para fazer passar. Se for preciso, pare e leve a decisão ao usuário.

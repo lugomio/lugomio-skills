@@ -1,6 +1,6 @@
 ---
 name: control-ui
-description: "Monte ou adapte um aparato local de navegador/CDP para controlar e inspecionar uma UI web, de IDE ou de Electron. Use para verificar a UI localmente, tirar capturas de tela e snapshots de acessibilidade, fazer profiles de desempenho, comparar o visual ou reproduzir bugs de UI."
+description: "Monta ou adapta um aparato local de navegador/CDP para controlar e inspecionar uma UI web, de IDE ou de Electron. Use para verificar a UI localmente, tirar capturas de tela e snapshots de acessibilidade, fazer profiles de desempenho, comparar o visual ou reproduzir bugs de UI."
 ---
 
 # Control UI
@@ -13,7 +13,7 @@ Use automação local de navegador para verificar o comportamento da UI com evid
 - Verificar mudanças visuais ou de acessibilidade com capturas de tela e snapshots.
 - Checar como o app web, de IDE ou de Electron se comporta localmente antes de entregar.
 - Capturar logs de console, logs de rede, profiles de CPU, traces ou snapshots de heap.
-- Criar evidência de antes e depois para `verify-this`.
+- Criar evidência de antes e depois.
 
 ## Padrão de montagem
 

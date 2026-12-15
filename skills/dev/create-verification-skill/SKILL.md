@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: "Gere uma skill de verificação local do projeto, que usa o seu app do jeito que um usuário usa, em qualquer linguagem, framework ou plataforma. Use com /create-verification-skill, 'faça uma skill de controle para este repositório', ou quando um projeto não tiver um script para provar o comportamento de UI, CLI ou serviço."
+description: "Gera uma skill de verificação própria do projeto, que usa o app do jeito que um usuário usa. Use com /lugom:create-verification-skill."
 disable-model-invocation: true
 ---
 
@@ -39,6 +39,6 @@ Crie `.claude/skills/verify-<app>/features/README.md` e mais um arquivo para cad
 
 Rode as instruções da skill gerada do começo ao fim uma vez: iniciar, doctor, controlar UMA funcionalidade do mapa, capturar evidência, limpar. Uma funcionalidade basta, porque o mapa existe para que as execuções seguintes cubram o resto. Depois da limpeza, confirme que a evidência ainda existe no local indicado. Uma limpeza que apaga a prova reprova este passo. Conserte o que falhar. Rode a limpeza gerada também depois de cada tentativa que falhou, para que as tentativas quebradas não deixem processos e portas presos. Uma skill gerada que nunca foi executada é um rascunho, não uma entrega. Se você provou a skill em um substituto do alvo real (um contêiner no lugar de uma VM nova, uma pilha local no lugar de uma remota), liste todo passo de montagem que o substituto fez e que o alvo não vai fazer. Esses passos continuam não verificados até que uma execução no alvo real cubra cada um.
 
-## 5. Ofereça o ciclo de manutenção
+## 5. Indique a manutenção
 
-Indique ao usuário `/maintain-verification-skill` para manter o mapa fiel ao app conforme o app muda. Só sugira uma frequência se ele pedir.
+Diga ao usuário que `/lugom:maintain-verification-skill` revisa o mapa quando o app mudar. Só sugira uma frequência se ele pedir.

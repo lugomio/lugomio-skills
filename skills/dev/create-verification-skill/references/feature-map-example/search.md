@@ -26,7 +26,7 @@ Preconditions:
 - `control-notes doctor` mostra a URL e o diretório de dados esperados.
 
 - **Entrada pela barra de ferramentas.** Clique no botão `Search`. Rode `control-notes browser click --role button --name "Search"`. Aparece um diálogo chamado `Search notes`, com o foco na caixa de busca do diálogo.
-- **Entrada pelo teclado.** Feche o diálogo, ponha o foco na página e pressione `/`. Rode `control-notes browser press --key "/"`. O mesmo diálogo aparece e a página não insere uma barra.
+- **Entrada pelo teclado.** Feche o diálogo, coloque o foco na página e pressione `/`. Rode `control-notes browser press --key "/"`. O mesmo diálogo aparece e a página não insere uma barra.
 - **Resultado por título.** Digite `quarterly`. Rode `control-notes browser fill --role searchbox --name "Search notes" --value "quarterly"`. A lista `Search results` tem `Quarterly plan` e não tem `Grocery list`.
 - **Resultado por corpo.** Troque a consulta por `budget`. Rode `control-notes browser fill --role searchbox --name "Search notes" --value "budget"`. O resultado `Quarterly plan` continua na tela, com o trecho do corpo que bateu com a consulta.
 - **Abrir o resultado.** Clique em `Quarterly plan`. Rode `control-notes browser click --role link --name "Quarterly plan"`. O diálogo fecha e o título do editor diz `Quarterly plan`.

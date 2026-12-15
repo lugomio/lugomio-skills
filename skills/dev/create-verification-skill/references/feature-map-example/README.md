@@ -7,7 +7,7 @@ Este diretório é a fonte, sempre atualizada, para verificar o comportamento do
 - Inicie o Notes em `http://127.0.0.1:4173` com um diretório de dados descartável.
 - Defina `NOTES_DATA_DIR=/tmp/notes-verify-$RUN_ID` para que execuções rodando ao mesmo tempo não dividam estado.
 - Crie de antemão notas com os títulos `Quarterly plan` e `Grocery list`.
-- Ponha `control-notes` e a CLI `notes` no `PATH`.
+- Coloque `control-notes` e a CLI `notes` no `PATH`.
 - Rode `control-notes doctor` e só siga se a URL, o diretório de dados e a revisão de build forem os esperados.
 - Nunca controle uma instância que não foi iniciada por esta execução de verificação.
 
