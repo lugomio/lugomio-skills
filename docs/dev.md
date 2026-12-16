@@ -55,9 +55,9 @@ também dispara o CI. O PR abre uma vez, pronto para revisão.
     escreve reproduções. Quem só lê ou mede fica no checkout atual.
 13. **A thread junta.** Ela une os branches dos subagentes, resolve os conflitos e roda os
     testes leves do conjunto.
-14. **Contrato antes, dependência em sequência.** A thread escreve as interfaces e os tipos
-    antes de iniciar os subagentes. Uma fatia que precisa de outra começa depois que a outra
-    entrou na branch de trabalho.
+14. **Contrato antes, dependência em sequência.** A thread escreve as interfaces, os tipos
+    e os arquivos de apoio comuns antes de iniciar os subagentes. Uma fatia que precisa de
+    outra começa depois que a outra entrou na branch de trabalho.
 
 ## Prova
 

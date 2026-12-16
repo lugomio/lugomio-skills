@@ -7,16 +7,24 @@
 # Serve para apagar o que o worktree criou fora da pasta. Se o comando
 # falhar, o worktree e o branch ficam.
 #
-# Uso: join.sh [--cleanup '<comando>'] <branch> [<branch>...]
+# Com --keep, faz só o merge e deixa o worktree e o branch, para o worker
+# poder ser retomado. Rode de novo sem --keep para remover: o merge de um
+# branch que já entrou não muda nada.
+#
+# Uso: join.sh [--cleanup '<comando>'] [--keep] <branch> [<branch>...]
 # Saída: 0 se todos entraram, 1 se parou em conflito, 2 se não pôde começar.
 set -u
 
-usage() { echo "uso: join.sh [--cleanup '<comando>'] <branch> [<branch>...]" >&2; exit 2; }
+usage() { echo "uso: join.sh [--cleanup '<comando>'] [--keep] <branch> [<branch>...]" >&2; exit 2; }
 cleanup=""
-if [ "${1:-}" = "--cleanup" ]; then
-  [ $# -ge 2 ] || usage
-  cleanup=$2; shift 2
-fi
+keep=""
+while :; do
+  case "${1:-}" in
+    --cleanup) [ $# -ge 2 ] || usage; cleanup=$2; shift 2 ;;
+    --keep) keep=1; shift ;;
+    *) break ;;
+  esac
+done
 [ $# -ge 1 ] || usage
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "ERRO: não é um repositório git" >&2; exit 2; }
 
@@ -49,6 +57,9 @@ while [ $# -gt 0 ]; do
     [ $# -gt 0 ] && echo "RESTAM   $*"
     echo "Resolva, faça o commit e rode de novo com: $b $*"
     exit 1
+  fi
+  if [ -n "$keep" ]; then
+    echo "ENTROU   $b (worktree e branch mantidos)"; continue
   fi
   note=""
   wt=$(worktree_of "$b")
