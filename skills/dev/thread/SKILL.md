@@ -20,7 +20,7 @@ Fora do atalho, siga os sete passos:
 2. **Feche as decisões.** Se sobrar decisão que é do usuário, chame a ferramenta Skill com `lugom:grilling`. Se a dúvida se resolve rodando algo, siga `playbooks/prototype.md` em vez de perguntar.
 3. **Defina a forma.** Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`.
 4. **Delegue.** Chame a ferramenta Skill com `lugom:swarm`. Ela corta o trabalho em fatias, inicia os workers e junta os resultados.
-5. **Revise.** Chame a ferramenta Skill com `lugom:break-it`. Um achado provado vai para um worker. Depois da correção, rode de novo o comando do achado e confirme que a falha sumiu.
+5. **Revise.** Chame a ferramenta Skill com `lugom:break-it`. Um achado provado vai para um worker. Depois da correção, rode de novo o comando do achado e confirme que a falha sumiu. Se a correção reescreveu o módulo em vez de consertar o trecho, chame `lugom:break-it` de novo, só para esse módulo.
 6. **Prove.** O comportamento que mudou tem de rodar de verdade, de preferência por script. Se o projeto tem uma skill `verify-<app>`, siga essa skill.
 7. **Pare e relate.** Diga o que ficou pronto, o que foi provado e o que falta. Quando o usuário disser que a tarefa terminou, siga `playbooks/opening-a-pr.md`.
 
@@ -53,15 +53,16 @@ Se o projeto não tem um jeito de rodar o app por script, sugira ao usuário o c
 
 - **Nunca faça commit direto na branch principal.** Se você estiver nela ou em uma branch de outra tarefa, crie a branch de trabalho a partir da base remota, com `git switch --no-track -c <nome> origin/<base>`. Diga no relatório o que a troca de base trouxe.
 - **Nada vai para o GitHub durante a tarefa.** Um PR aberto cedo gasta CI à toa, e PR em rascunho também dispara o CI.
-- **Não pare para perguntar o que você pode decidir.** Se a escolha se desfaz, faça a escolha, siga e diga o que escolheu. Pergunta é para decisão de produto, de preferência ou de escopo.
+- **Não pare para perguntar o que você pode decidir.** Se a escolha se desfaz, faça a escolha, siga e diga o que escolheu. Pergunta é para decisão de produto, de preferência ou de escopo. O que o usuário final vai ver ou ler é decisão de produto.
 - **"Não pare", "vou dormir", "rode até terminar".** Siga sem perguntas até o trabalho acabar. Em uma decisão que seria do usuário, fique com a opção que você recomendaria e anote a escolha no relatório. Essas frases não liberam push, PR nem merge.
 - **"Terminou" vale para aquela tarefa.** O aviso de uma tarefa não libera o push da seguinte.
+- **Peça o push uma vez.** Depois disso, ele vira uma linha de pendência no relatório. Se o trabalho de mais de uma tarefa estiver só na máquina, diga uma vez o que se perde.
 - **As regras do projeto vencem.** Se o `AGENTS.md` ou o `CLAUDE.md` do repositório for mais restritivo que esta seção, siga o repositório.
 - **"Não" é uma resposta aceitável.** Quando o usuário perguntar se algo deve ser feito, convidar a aumentar o escopo ou mostrar uma abordagem, responda com o seu julgamento de verdade. Recuse, conteste ou diga "isso não se paga" quando for verdade. Concordar não é o padrão.
 
 ## O relatório
 
-Abra o relatório final com o objetivo do usuário. Comece pelo que muda para ele. Para cada afirmação, dê a evidência ou um rótulo (medido, inferido ou palpite). Diga o nome de cada princípio que pesou em uma decisão e a escolha que ele mudou. Diga quais testes rodaram e quais ainda faltam. Nunca passe para o usuário uma checagem que você mesmo poderia rodar.
+Abra o relatório final com o objetivo do usuário. Comece pelo que muda para ele. Para cada afirmação, dê a evidência ou um rótulo (medido, inferido ou palpite). Diga o nome de cada princípio que pesou em uma decisão e a escolha que ele mudou. Diga quais testes rodaram e quais ainda faltam. Repasse a seção "Fora do pedido" da revisão e todo teste intermitente que um worker nomeou. Nunca passe para o usuário uma checagem que você mesmo poderia rodar.
 
 ## Playbooks
 
@@ -69,7 +70,7 @@ Escolha um playbook e copie os passos dele para a lista de tarefas. Os outros ar
 
 | Playbook | Arquivo | Quando usar |
 | - | - | - |
-| Investigation | `playbooks/investigation.md` | Uma pergunta sobre o código ou o sistema. A entrega é uma resposta, não uma mudança |
+| Investigation | `playbooks/investigation.md` | Uma pergunta sobre o código ou o sistema, ou um pedido de pesquisa. A entrega é uma resposta, não uma mudança |
 | Prototype | `playbooks/prototype.md` | Uma dúvida de design que só se resolve rodando algo. O código é descartável |
 | Feature | `playbooks/feature.md` | Um comportamento novo |
 | Bug fix | `playbooks/bug-fix.md` | Algo funcionava, ou deveria funcionar, e não funciona |

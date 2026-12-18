@@ -36,7 +36,7 @@ A linha `limpeza do worktree` é para o projeto em que cada worktree cria algo f
 Se o arquivo não existir, crie:
 
 1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver. Os passos de geração que o CI roda antes das checagens vão para `preparo`.
-2. Separe em leve e pesado pela tabela acima. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
+2. Separe em leve e pesado pela tabela acima. Todo comando leva um prazo, o do próprio executor de testes ou um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
 3. Escreva o arquivo sem pedir confirmação e diga no relatório o que você escolheu. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
 4. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
 

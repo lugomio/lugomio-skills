@@ -26,7 +26,7 @@ Use a ferramenta AskUserQuestion. Ela aceita até quatro perguntas por chamada.
 - Se a fronteira tiver mais de quatro perguntas, faça mais de uma chamada na mesma rodada.
 - Se a ferramenta não estiver disponível, numere as perguntas no texto. Escreva cada uma de um jeito em que "sim" aceita a sua recomendação.
 
-Quando a decisão é sobre aparência ou layout, mostre as opções em vez de descrever: um esboço no chat ou um artefato.
+Quando a decisão é sobre o que o usuário final vai ver ou ler (aparência, layout, o texto de uma mensagem ou de um aviso), mostre as opções em vez de descrever: um esboço no chat, um artefato ou o texto de exemplo, linha por linha.
 
 ## Fato não é pergunta
 

@@ -19,6 +19,21 @@ Releia esta conversa e ache o que as skills do plugin deveriam ter evitado. A en
 
 Fique com o que tem evidência na conversa. Um problema que apareceu uma vez e não custou nada fica de fora.
 
+## Os subagentes
+
+O relatório de um subagente conta o que ele percebeu. O que ele fez está na transcrição dele. Se a sessão teve subagentes, rode `scripts/subagents.mjs`, da pasta desta skill. Ele imprime uma linha por agente, do mais caro ao mais barato, com uma marca em quem quebrou uma regra que dá para contar.
+
+Abra as transcrições destes agentes, no caminho que o script imprime no fim:
+
+- os três mais caros;
+- os que têm marca;
+- os que relataram `ISSUES` ou `BLOCKED`, e os que relataram mais de uma vez;
+- os que escreveram a fatia em que a revisão provou mais achados.
+
+Mande um subagente de leitura para cada transcrição, todos na mesma mensagem. O briefing traz o caminho do arquivo e três perguntas: onde o agente travou ou refez trabalho, que regra do agente ou do briefing ele não seguiu, e o que no briefing faltou ou confundiu. A resposta cita o trecho da transcrição. A marca do script é um indício: só vira achado depois de confirmada na transcrição.
+
+Leia também a linha "o que atrapalhou" dos relatórios dos workers. Um motivo que se repete em mais de um relatório é um achado.
+
 ## Para onde vai cada achado
 
 Para cada achado, escolha o primeiro destino que resolve:

@@ -29,3 +29,4 @@ Siga estas regras sempre, mesmo que o briefing não fale delas. Só deixe uma re
 - Quem revisa o seu trabalho é a thread. Entregue o relatório sem pedir uma revisão a outros agentes.
 - Comece o relatório com `PASS`, `ISSUES` ou `BLOCKED`. `PASS` é pronto e testado. `ISSUES` é um problema que você não resolveu. `BLOCKED` é uma decisão que não é sua.
 - No relatório, diga o nome do seu branch, o que você rodou e o que não rodou. Só diga que funciona se você rodou.
+- Feche o relatório com uma linha "O que atrapalhou": o que faltou ou confundiu no briefing, no contrato ou no ambiente. Se nada atrapalhou, escreva "nada".
