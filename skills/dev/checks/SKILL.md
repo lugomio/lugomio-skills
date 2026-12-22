@@ -44,11 +44,16 @@ A linha `limpeza do worktree` é para o projeto em que cada worktree cria algo f
 Se o arquivo não existir, crie:
 
 1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver. Os passos de geração que o CI roda antes das checagens vão para `preparo`.
-2. Separe em leve e pesado pela tabela acima. A integração que cumpre as três condições ganha uma linha `leve` só dela, e a suíte inteira fica no `pesado`. O `preparo` cria o banco do worktree, e a `limpeza do worktree` apaga. Todo comando leva um prazo, o do próprio executor de testes ou um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
+2. Separe em leve e pesado pela tabela acima. A integração que cumpre as três condições ganha uma linha `leve` só dela, e a suíte inteira fica no `pesado`. O `preparo` cria o banco do worktree, e a `limpeza do worktree` apaga.
+   - Todo comando leva um prazo total, com um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI.
+   - O `leve` leva também um prazo por teste, na opção do executor de testes. Rode os leves uma vez e parta do teste mais lento que passa, com folga para uma máquina ocupada. O prazo existe para derrubar o teste travado, não o lento.
+   - Resolva os prazos sem perguntar ao usuário. Para o `pesado`, use o tempo do histórico do CI, com folga. Sem histórico, comece com um prazo largo e ajuste depois da primeira execução.
 3. Escreva o arquivo sem pedir confirmação e diga no relatório o que você escolheu. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
 4. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
 
-Se você é um subagente e o arquivo não existe, não crie. Descubra o comando leve pelo repositório e diga no relatório qual você usou.
+Se o arquivo já existe e o `leve` não tem prazo por teste, meça, acrescente o prazo e faça commit.
+
+Se você é um subagente, não crie nem mude o arquivo. Se ele não existe, descubra o comando leve pelo repositório e diga no relatório qual você usou.
 
 ## Testes leves
 

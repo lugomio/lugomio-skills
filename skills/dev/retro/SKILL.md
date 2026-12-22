@@ -16,12 +16,13 @@ Releia esta conversa e ache o que as skills do plugin deveriam ter evitado. A en
 - Um passo em que você ou um subagente travou, voltou atrás ou refez o trabalho.
 - Um trabalho manual que se repetiu.
 - Uma instrução que atrapalhou ou que ninguém usou.
+- Tempo perdido em teste travado, comando lento repetido ou espera parada.
 
 Fique com o que tem evidência na conversa. Um problema que apareceu uma vez e não custou nada fica de fora.
 
 ## Os subagentes
 
-O relatório de um subagente conta o que ele percebeu. O que ele fez está na transcrição dele. Se a sessão teve subagentes, rode `scripts/subagents.mjs`, da pasta desta skill. Ele imprime uma linha por agente, do mais caro ao mais barato, com uma marca em quem quebrou uma regra que dá para contar.
+O relatório de um subagente conta o que ele percebeu. O que ele fez está na transcrição dele. Se a sessão teve subagentes, rode `scripts/subagents.mjs`, da pasta desta skill. Ele imprime uma linha por agente, do mais caro ao mais barato, com uma marca em quem quebrou uma regra que dá para contar. Depois da tabela, ele mostra quanto do tempo foi para o modelo, os testes, o build e a espera, e os comandos que mais demoraram.
 
 Abra as transcrições destes agentes, no caminho que o script imprime no fim:
 
@@ -53,5 +54,7 @@ Uma entrada por achado, da mais cara para a mais barata:
 - **Proposta:** a mudança exata, e se é estrutura ou texto.
 
 O repositório do plugin é público. Descreva o que aconteceu sem o nome do projeto, de pessoas, de clientes nem caminhos da máquina.
+
+Se a causa está no projeto e não na skill, como um arquivo de teste lento, ponha o achado em uma lista à parte, "Ajustes no projeto", com os segundos que o script mostrou. Essa lista fica no projeto e não vai para o repositório do plugin.
 
 Feche com o que funcionou bem e deve ficar como está, em até três linhas. Se nada merecer mudança, diga isso.
