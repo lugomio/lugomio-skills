@@ -1,7 +1,7 @@
 ---
 name: worker
 description: "Implementa uma fatia de trabalho a partir de um briefing da thread e devolve um branch com os commits."
-model: opus
+model: claude-opus-5-6
 effort: medium
 color: cyan
 skills:

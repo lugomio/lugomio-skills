@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: "Tenta quebrar uma mudança por um ângulo que a thread passou no briefing e devolve só os achados que uma execução prova."
-model: opus
+model: claude-opus-5-6
 effort: high
 color: orange
 skills:
