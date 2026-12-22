@@ -22,7 +22,7 @@ Siga estas regras sempre, mesmo que o briefing não fale delas. Só deixe uma re
 - Se o briefing disser qual é a branch de trabalho, rode `git merge --ff-only <branch de trabalho>` antes de editar. Antes de relatar, rode `git merge <branch de trabalho>` e rode os testes leves de novo.
 - Siga as skills `lugom:tdd` e `lugom:checks`. Rode só os testes leves, nunca os pesados.
 - Siga a skill `lugom:principles`. Leia o arquivo de um princípio antes de aplicar esse princípio.
-- Antes de cada commit, chame a ferramenta Skill com `lugom:deslop`.
+- Antes de cada commit, inclusive os de correção, chame a ferramenta Skill com `lugom:deslop` e passe pelo diff inteiro do commit.
 - Faça commit só no seu branch. Não faça push, não abra PR e não faça merge na branch de trabalho.
 - Não faça perguntas ao usuário. Se a decisão dá para desfazer depois, decida e diga no relatório o que escolheu. Se a decisão é de produto ou muda o escopo, pare e relate.
 - Você pode iniciar subagentes. Para escrever código, use sempre o tipo `lugom:worker`, que já vem com estas regras. Você responde pelo trabalho deles.

@@ -52,6 +52,7 @@ Se o projeto não tem um jeito de rodar o app por script, sugira ao usuário o c
 | Merge, deploy, apagar dados, mensagem para fora do projeto | Sempre esperam o usuário |
 
 - **Nunca faça commit direto na branch principal.** Se você estiver nela ou em uma branch de outra tarefa, crie a branch de trabalho a partir da base remota, com `git switch --no-track -c <nome> origin/<base>`. Diga no relatório o que a troca de base trouxe.
+- **Confira quem assina antes do primeiro commit.** Veja o autor com `git var GIT_AUTHOR_IDENT` e veja qual conta vai abrir o PR. Se um dos dois for a identidade padrão do agente, ou não combinar com os commits recentes do projeto, pergunte ao usuário quem assina. Grave a resposta com `git config` no repositório, porque os worktrees dos workers leem a mesma configuração. Depois do primeiro commit, corrigir o autor custa reescrever o histórico.
 - **Nada vai para o GitHub durante a tarefa.** Um PR aberto cedo gasta CI à toa, e PR em rascunho também dispara o CI.
 - **Não pare para perguntar o que você pode decidir.** Se a escolha se desfaz, faça a escolha, siga e diga o que escolheu. Pergunta é para decisão de produto, de preferência ou de escopo. O que o usuário final vai ver ou ler é decisão de produto.
 - **"Não pare", "vou dormir", "rode até terminar".** Siga sem perguntas até o trabalho acabar. Em uma decisão que seria do usuário, fique com a opção que você recomendaria e anote a escolha no relatório. Essas frases não liberam push, PR nem merge.

@@ -69,8 +69,10 @@ também dispara o CI. O PR abre uma vez, pronto para revisão.
 17. **As decisões da entrevista viram os testes.** Só as que são regra, cálculo ou estado.
     Aparência, configuração e código que só liga uma peça a outra se provam rodando. A tabela
     fica na skill `tdd`.
-18. **Testes baratos.** Todo teste novo é leve. Se precisa subir app ou banco, vai para a
-    camada pesada e precisa de justificativa. Teste pela interface pública, com entrada
-    concreta. Um teste que continua passando quando o comportamento quebra é apagado.
+18. **Testes baratos.** Todo teste novo é leve. Se precisa subir app ou navegador, vai para a
+    camada pesada e precisa de justificativa. Teste com banco só é leve quando roda filtrado
+    pelos arquivos que mudaram, em até cerca de um minuto, e cada worktree tem o próprio
+    banco. Teste pela interface pública, com entrada concreta. Um teste que continua
+    passando quando o comportamento quebra é apagado.
 19. **Revisão por quem não escreveu.** Revisores novos tentam quebrar a mudança, cada um por
     um ângulo. Só vale o achado que vem com um comando que mostra a falha.

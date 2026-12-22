@@ -9,12 +9,20 @@ Os testes rodam em duas velocidades. A divisão é pelo custo de rodar, não pel
 
 | | Leve | Pesado |
 | - | - | - |
-| Precisa subir algo | Nada | App, banco, navegador ou aparelho |
+| Precisa subir algo | Nada, ou só o banco do próprio worktree | App, navegador, aparelho ou banco compartilhado |
 | Duração | Segundos, até cerca de um minuto | Minutos ou horas |
 | Escopo | Só os arquivos que mudaram | O projeto inteiro |
-| Exemplos | Lint, tipos, testes de unidade | Integração, ponta a ponta, suíte completa |
+| Exemplos | Lint, tipos, testes de unidade, integração filtrada | Integração inteira, ponta a ponta, suíte completa |
 
 Um teste de unidade que demora dez minutos é pesado.
+
+Um teste que precisa de banco só é leve quando cumpre as três condições:
+
+- roda filtrado pelos arquivos que mudaram;
+- termina em até cerca de um minuto;
+- usa um banco que é só daquele worktree. Com um banco compartilhado, os workers em paralelo quebram os testes uns dos outros.
+
+Se faltar uma delas, o teste é pesado.
 
 ## Os comandos do projeto
 
@@ -23,7 +31,7 @@ Os comandos ficam em `.claude/rules/lugom-checks.md`, no repositório. O arquivo
 ```
 # Testes do projeto, usados pela skill checks do lugom.
 preparo: <comando>
-leve: <comando, com o lugar do filtro de arquivo>
+leve: <comando, com o lugar do filtro de arquivo e a pasta de onde o caminho do filtro é contado>
 pesado: <comando>
 evidência: <como gerar e onde fica>
 limpeza do worktree: <comando>
@@ -36,7 +44,7 @@ A linha `limpeza do worktree` é para o projeto em que cada worktree cria algo f
 Se o arquivo não existir, crie:
 
 1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver. Os passos de geração que o CI roda antes das checagens vão para `preparo`.
-2. Separe em leve e pesado pela tabela acima. Todo comando leva um prazo, o do próprio executor de testes ou um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
+2. Separe em leve e pesado pela tabela acima. A integração que cumpre as três condições ganha uma linha `leve` só dela, e a suíte inteira fica no `pesado`. O `preparo` cria o banco do worktree, e a `limpeza do worktree` apaga. Todo comando leva um prazo, o do próprio executor de testes ou um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI. Se você não souber quanto um comando demora, pergunte ao usuário em vez de rodar.
 3. Escreva o arquivo sem pedir confirmação e diga no relatório o que você escolheu. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
 4. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
 
@@ -47,6 +55,7 @@ Se você é um subagente e o arquivo não existe, não crie. Descubra o comando 
 Rodam junto com o desenvolvimento, a cada mudança. Qualquer agente que escreve código roda.
 
 - Rode só para os arquivos que você mudou.
+- O resultado é o código de saída do comando de teste. Se você cortar a saída com um pipe, como `| tail`, rode antes `set -o pipefail`. Sem isso, o código que aparece é o do `tail`, e a falha some.
 - Depois de juntar o trabalho de vários agentes, rode para todos os arquivos que a branch de trabalho mudou em relação à base.
 - Uma unidade de trabalho só termina com os leves verdes.
 - Se o comando leve demorar mais de um minuto, diga isso no relatório, com o tempo. É sinal de que um teste precisa ir para os pesados.
@@ -57,7 +66,7 @@ Rodam uma vez, quando o usuário diz que a tarefa terminou, antes do push.
 
 - Só a conversa principal roda os pesados. Um subagente nunca roda.
 - Nunca rode os pesados para ver se o trabalho está pronto. No meio do trabalho, pronto quer dizer leves verdes e o comportamento que mudou rodando de verdade.
-- Rode sempre pelo script `scripts/heavy-check.sh run -- <comando>`, na pasta desta skill. Se o comando tiver `&&` ou pipe, passe `bash -c '<comando>'`.
+- Rode sempre pelo script `scripts/heavy-check.sh run -- <comando>`, na pasta desta skill. Se o comando tiver `&&` ou pipe, passe `bash -o pipefail -c '<comando>'`. Sem o `pipefail`, uma falha antes do pipe grava o carimbo como se tivesse passado.
 
 O script grava um carimbo do conteúdo que passou, com a duração da execução. Diga a duração no relatório. Se o código não mudou desde o último carimbo, ele avisa e não roda de novo. Ele também deixa só uma execução pesada rodar por vez na máquina. As outras esperam na fila. Para só consultar o carimbo, use `scripts/heavy-check.sh status -- <comando>`.
 

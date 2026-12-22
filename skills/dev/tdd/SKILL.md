@@ -35,7 +35,7 @@ Refatorar não faz parte do ciclo. Com os testes verdes, a limpeza do que você 
 
 ## Testes baratos
 
-- **Todo teste novo é leve.** Ele roda em segundos e não sobe app, banco nem navegador. Se o comportamento só dá para testar subindo algo, o teste é pesado: diga por que ele vale o custo, ou use um script de reprodução no lugar.
+- **Todo teste novo é leve.** Ele roda em segundos e não sobe app nem navegador. Um teste com banco só é leve nas três condições da skill `lugom:checks`. Se o comportamento só dá para testar subindo algo, o teste é pesado: diga por que ele vale o custo, ou use um script de reprodução no lugar.
 - **Use o tipo de teste que o projeto já tem naquele trecho.** Não crie uma estrutura de teste nova ao lado de uma que já existe.
 - **Teste pela interface pública.** Use o que quem chama o código consegue ver: retorno, erro, estado que dá para ler de volta, efeito em um sistema externo. Não teste funções internas.
 - **O valor esperado vem de fora do código.** Um valor conhecido, um exemplo feito à mão, a decisão do usuário. Um teste que recalcula o resultado do mesmo jeito que o código passa sempre e não prova nada.
