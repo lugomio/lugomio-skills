@@ -7,9 +7,9 @@ O que muda quando o documento é uma skill.
 | | Chamada pelo modelo | Chamada pelo usuário |
 | - | - | - |
 | Frontmatter | Sem `disable-model-invocation` | `disable-model-invocation: true` |
-| Descrição | Um ponteiro de contexto, com os ramos de gatilho | Um resumo de uma linha, para a pessoa |
+| Descrição | Um ponteiro de contexto, com um gatilho por caso | Um resumo de uma linha, para a pessoa |
 | Quem alcança | O agente, outras skills e o usuário | Só o usuário |
-| Custo | Carga de contexto permanente | Carga cognitiva |
+| Custo | A descrição fica sempre carregada | Só é usada se a pessoa lembrar que ela existe |
 
 - Escolha a chamada pelo modelo só quando o agente ou outra skill precisa chamar a skill.
 - Uma skill chamada pelo modelo que só tem referência é um bom lugar para a referência que várias skills usam.
@@ -17,7 +17,7 @@ O que muda quando o documento é uma skill.
 
 ## Divisão por chamada
 
-Crie uma skill separada, chamada pelo modelo, em dois casos: quando ela tem uma palavra-guia própria, que você usa de verdade nos pedidos, ou quando outra skill precisa chamar essa skill. A descrição nova aumenta a carga de contexto.
+Crie uma skill separada, chamada pelo modelo, em dois casos: quando ela tem uma palavra própria, que você usa de verdade nos pedidos, ou quando outra skill precisa chamar essa skill. A descrição nova fica sempre carregada.
 
 ## Skills de roteador
 
