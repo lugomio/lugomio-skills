@@ -20,7 +20,7 @@ Fora do atalho, siga os sete passos:
 2. **Feche as decisões.** Se sobrar decisão que é do usuário, chame a ferramenta Skill com `lugom:grilling`. Se a dúvida se resolve rodando algo, siga `playbooks/prototype.md` em vez de perguntar.
 3. **Defina a forma.** Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`.
 4. **Delegue.** Chame a ferramenta Skill com `lugom:swarm`. Ela corta o trabalho em fatias, inicia os workers e junta os resultados.
-5. **Revise.** Chame a ferramenta Skill com `lugom:break-it`. Um achado provado vai para um worker. Depois da correção, rode de novo o comando do achado e confirme que a falha sumiu. Se a correção reescreveu o módulo em vez de consertar o trecho, chame `lugom:break-it` de novo, só para esse módulo.
+5. **Revise.** Chame a ferramenta Skill com `lugom:break-it`. Um achado provado vai para um worker, com o comando do achado e a saída que ele deve dar depois da correção. Se uma decisão mudou essa saída, escreva a nova no briefing, porque a reprodução do revisor ainda espera a antiga. Depois da correção, rode de novo o comando do achado e confirme que a falha sumiu. Se a correção reescreveu o módulo em vez de consertar o trecho, chame `lugom:break-it` de novo, só para esse módulo.
 6. **Prove.** O comportamento que mudou tem de rodar de verdade, de preferência por script. Se o projeto tem uma skill `verify-<app>`, siga essa skill.
 7. **Pare e relate.** Diga o que ficou pronto, o que foi provado e o que falta. Quando o usuário disser que a tarefa terminou, siga `playbooks/opening-a-pr.md`.
 
@@ -33,7 +33,7 @@ Se nenhum playbook servir, siga estes sete passos.
 | Rodar lint, tipos ou testes | `lugom:checks` |
 | Entrega com interface gráfica | `lugom:control-ui` |
 | Entrega de programa de terminal | `lugom:control-cli` |
-| Antes de cada commit de código | `lugom:deslop` |
+| Antes de entregar código que você mesmo escreveu | `lugom:deslop` |
 | Escrever ou editar uma skill, um playbook, um `AGENTS.md` ou um briefing | `lugom:writing-for-agents` |
 | Um número que você mediu | `lugom:check-benchmark` |
 | "Por que este código é assim?" | `lugom:why` |

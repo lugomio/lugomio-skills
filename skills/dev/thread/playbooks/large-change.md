@@ -10,7 +10,7 @@ Se o arquivo já existe, o trabalho está em andamento: leia o arquivo e vá dir
 2. Feche as decisões do todo, uma vez. Chame a ferramenta Skill com `lugom:grilling`.
 3. Defina a forma alvo. Chame a ferramenta Skill com `lugom:architect` (o princípio **outcome-oriented-execution**).
 4. Corte em fases e escreva o arquivo, com uma linha por fase: o que entra e o que conta como pronto. A primeira fase é a mais fina que atravessa o sistema de ponta a ponta. Cada fase termina em um estado que dá para provar (o princípio **sequence-verifiable-units**). Mostre as fases ao usuário e confirme. O arquivo entra no primeiro commit da primeira fase.
-5. Faça a próxima fase aberta como uma tarefa: escolha Feature ou Refactoring e siga esse playbook até "Pare e relate". Quando o usuário disser que a fase terminou, siga Opening a PR.
+5. Faça a próxima fase aberta como uma tarefa: escolha Feature ou Refactoring, leia o playbook e copie os passos dele para a lista de tarefas, cada um com o nome da skill que ele chama. Siga esses passos até "Pare e relate". A cada fase, chame de novo `lugom:checks`, `lugom:swarm` e `lugom:break-it` nos passos delas, mesmo que você já tenha chamado em outra fase: o resumo de contexto apaga o texto das skills. Quando o usuário disser que a fase terminou, siga Opening a PR.
 6. Ao fechar uma fase, marque a fase como feita no arquivo e reveja as que faltam com o que você aprendeu. Mudança de escopo ou de ordem é do usuário: leve com uma recomendação.
 7. Na última fase, apague o arquivo no mesmo PR.
 

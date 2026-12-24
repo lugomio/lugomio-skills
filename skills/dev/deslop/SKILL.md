@@ -1,11 +1,11 @@
 ---
 name: deslop
-description: "Tira do código a enrolação gerada por IA e limpa o estilo do código. Use sobre o diff antes de cada commit, ou com 'deslop', 'limpa este diff'."
+description: "Tira do código a enrolação gerada por IA e limpa o estilo do código. Use uma vez, sobre o diff inteiro, com o código pronto e antes de entregar, ou com 'deslop', 'limpa este diff'."
 ---
 
 # Deslop
 
-Olhe o diff que vai entrar no commit. Se não houver mudança pendente, olhe o diff da branch contra a base. Tire a enrolação gerada por IA que esse diff trouxe.
+Olhe o diff inteiro da branch, com `git diff <base>...HEAD`. Se houver mudança sem commit, olhe também essa mudança. O `git diff` não mostra arquivo novo: ache os arquivos novos com `git status --short` e leia cada um. Tire a enrolação gerada por IA que esse diff trouxe.
 
 ## Áreas de foco
 

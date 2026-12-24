@@ -11,7 +11,7 @@ Siga este playbook só quando o usuário disser que a tarefa terminou. Antes dis
    - `## Why` abre com o objetivo do usuário.
    - `## Verification` diz quais testes leves rodaram, o resultado dos pesados, o que fica para o CI e onde está a evidência.
    - Logs e tabelas longas vão em um comentário do PR ou em um arquivo. O corpo aponta para eles.
-5. Faça o push e abra o PR pronto para revisão, não em rascunho.
+5. Faça o push e abra o PR pronto para revisão, não em rascunho. Com PRs em fila, um ajuste no primeiro refaz o CI de todos: feche os ajustes pendentes de um PR antes de abrir o seguinte e envie uma branch por vez.
 6. Cuide do PR depois de aberto. Antes de cada push ou edição em um PR que já existe, confira o estado dele com `gh api 'repos/{owner}/{repo}/pulls/<número>' --jq .state`. Se a resposta for `closed`, ele já foi mesclado ou fechado: o trabalho novo vai para uma branch nova, a partir da base, e para outro PR. Uma falha de CI causada pelo diff ganha um commit de correção. Uma falha intermitente ganha uma execução nova. Julgue cada comentário de revisão pelo mérito, venha de um bot ou de uma pessoa. Corrija o que for real. Quando o achado não for real, responda com o motivo.
 7. Pare quando o PR estiver verde. O merge é do usuário.
 

@@ -22,7 +22,7 @@ Fique com o que tem evidência na conversa. Um problema que apareceu uma vez e n
 
 ## Os subagentes
 
-O relatório de um subagente conta o que ele percebeu. O que ele fez está na transcrição dele. Se a sessão teve subagentes, rode `scripts/subagents.mjs`, da pasta desta skill. Ele imprime uma linha por agente, do mais caro ao mais barato, com uma marca em quem quebrou uma regra que dá para contar. Depois da tabela, ele mostra quanto do tempo foi para o modelo, os testes, o build e a espera, e os comandos que mais demoraram.
+O relatório de um subagente conta o que ele percebeu. O que ele fez está na transcrição dele. Se a sessão teve subagentes, rode `scripts/subagents.mjs`, da pasta desta skill. Ele imprime uma linha por agente, do mais caro ao mais barato, com uma marca em quem quebrou uma regra que dá para contar. Depois da tabela, ele mostra quanto do tempo foi para o modelo, os testes, o build e a espera, os comandos que mais demoraram e a linha "O que atrapalhou" dos workers.
 
 Abra as transcrições destes agentes, no caminho que o script imprime no fim:
 
@@ -33,7 +33,7 @@ Abra as transcrições destes agentes, no caminho que o script imprime no fim:
 
 Mande um subagente de leitura para cada transcrição, todos na mesma mensagem. O briefing traz o caminho do arquivo e três perguntas: onde o agente travou ou refez trabalho, que regra do agente ou do briefing ele não seguiu, e o que no briefing faltou ou confundiu. A resposta cita o trecho da transcrição. A marca do script é um indício: só vira achado depois de confirmada na transcrição.
 
-Leia também a linha "o que atrapalhou" dos relatórios dos workers. Um motivo que se repete em mais de um relatório é um achado.
+Leia também as linhas "O que atrapalhou" que o script imprime. Um motivo que se repete em mais de um relatório é um achado.
 
 ## Para onde vai cada achado
 

@@ -31,8 +31,9 @@ Os comandos ficam em `.claude/rules/lugom-checks.md`, no repositório. O arquivo
 ```
 # Testes do projeto, usados pela skill checks do lugom.
 preparo: <comando>
-leve: <comando, com o lugar do filtro de arquivo e a pasta de onde o caminho do filtro é contado>
-pesado: <comando>
+leve: <comando, com o lugar do filtro de arquivo e a pasta de onde o caminho do filtro é contado>  # <duração>
+integração leve: <comando por arquivo, ou nenhum>  # <duração>
+pesado: <comando>  # <duração>
 evidência: <como gerar e onde fica>
 limpeza do worktree: <comando>
 ```
@@ -44,14 +45,15 @@ A linha `limpeza do worktree` é para o projeto em que cada worktree cria algo f
 Se o arquivo não existir, crie:
 
 1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver. Os passos de geração que o CI roda antes das checagens vão para `preparo`.
-2. Separe em leve e pesado pela tabela acima. A integração que cumpre as três condições ganha uma linha `leve` só dela, e a suíte inteira fica no `pesado`. O `preparo` cria o banco do worktree, e a `limpeza do worktree` apaga.
+2. Separe em leve e pesado pela tabela acima. A linha `integração leve` é obrigatória: ela traz a integração que cumpre as três condições, ou `nenhum`. A suíte inteira fica no `pesado`. O `preparo` cria o banco do worktree, e a `limpeza do worktree` apaga.
    - Todo comando leva um prazo total, com um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI.
    - O `leve` leva também um prazo por teste, na opção do executor de testes. Rode os leves uma vez e parta do teste mais lento que passa, com folga para uma máquina ocupada. O prazo existe para derrubar o teste travado, não o lento.
    - Resolva os prazos sem perguntar ao usuário. Para o `pesado`, use o tempo do histórico do CI, com folga. Sem histórico, comece com um prazo largo e ajuste depois da primeira execução.
+   - Anote ao lado de cada comando quanto ele demorou.
 3. Escreva o arquivo sem pedir confirmação e diga no relatório o que você escolheu. Use `nenhum` quando o projeto não tiver aquele tipo de teste. Não coloque no arquivo caminhos da máquina nem credenciais.
 4. Faça commit do arquivo na branch de trabalho. Um worktree só enxerga o que tem commit, e é assim que os comandos chegam aos subagentes.
 
-Se o arquivo já existe e o `leve` não tem prazo por teste, meça, acrescente o prazo e faça commit.
+Se o arquivo já existe e falta o prazo por teste, a linha `integração leve` ou a duração de um comando, meça, complete e faça commit.
 
 Se você é um subagente, não crie nem mude o arquivo. Se ele não existe, descubra o comando leve pelo repositório e diga no relatório qual você usou.
 
@@ -63,7 +65,8 @@ Rodam junto com o desenvolvimento, a cada mudança. Qualquer agente que escreve 
 - O resultado é o código de saída do comando de teste. Se você cortar a saída com um pipe, como `| tail`, rode antes `set -o pipefail`. Sem isso, o código que aparece é o do `tail`, e a falha some.
 - Depois de juntar o trabalho de vários agentes, rode para todos os arquivos que a branch de trabalho mudou em relação à base.
 - Uma unidade de trabalho só termina com os leves verdes.
-- Se o comando leve demorar mais de um minuto, diga isso no relatório, com o tempo. É sinal de que um teste precisa ir para os pesados.
+- Checagem de tipos, lint de pasta e build rodam na fila da máquina, juntos em uma chamada só: `scripts/heavy-check.sh queue -- bash -o pipefail -c '<comandos>'`, na pasta desta skill. Vários agentes rodando isso ao mesmo tempo esgotam a memória. O prazo do comando vai dentro da fila, para a espera não contar.
+- Teste filtrado, de segundos, roda direto, fora da fila.
 
 ## Testes pesados
 
@@ -73,7 +76,7 @@ Rodam uma vez, quando o usuário diz que a tarefa terminou, antes do push.
 - Nunca rode os pesados para ver se o trabalho está pronto. No meio do trabalho, pronto quer dizer leves verdes e o comportamento que mudou rodando de verdade.
 - Rode sempre pelo script `scripts/heavy-check.sh run -- <comando>`, na pasta desta skill. Se o comando tiver `&&` ou pipe, passe `bash -o pipefail -c '<comando>'`. Sem o `pipefail`, uma falha antes do pipe grava o carimbo como se tivesse passado.
 
-O script grava um carimbo do conteúdo que passou, com a duração da execução. Diga a duração no relatório. Se o código não mudou desde o último carimbo, ele avisa e não roda de novo. Ele também deixa só uma execução pesada rodar por vez na máquina. As outras esperam na fila. Para só consultar o carimbo, use `scripts/heavy-check.sh status -- <comando>`.
+O script grava um carimbo do conteúdo que passou, com a duração da execução. Diga a duração no relatório. Se o código não mudou desde o último carimbo, ele avisa e não roda de novo. Ele também usa a fila da máquina, a mesma do modo `queue`: só uma execução roda por vez, e as outras esperam. Para só consultar o carimbo, use `scripts/heavy-check.sh status -- <comando>`.
 
 **Quando falha.** Conserte e rode de novo só os testes que falharam. Quando eles passarem, rode os pesados inteiros mais uma vez pelo script. É essa execução que grava o carimbo.
 

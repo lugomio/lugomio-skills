@@ -21,20 +21,23 @@
 //   cmd        comandos de shell que rodou
 //   falhas     chamadas de ferramenta que voltaram com erro
 //   repet      vezes em que repetiu um comando que já tinha rodado
-//   commits    comandos com `git commit`, fora o commit de um merge
+//   commits    comandos com `git commit`, fora o que fecha um merge
 //   deslop     chamadas da skill deslop
-//   relatório  primeira palavra do relatório
+//   relatório  primeira palavra do último relatório entregue
 //   voltas     quantas vezes relatou (mais de 1 quer dizer que foi retomado)
 //
 // Regras (a coluna ! diz quais). A marca é um indício tirado do texto dos
 // comandos: confirme na transcrição antes de concluir.
-//   D  worker fez commit sem chamar a skill deslop antes de cada um
+//   D  worker não passou a skill deslop na fatia pronta: não chamou, chamou
+//      antes do primeiro commit ou fez mais de um commit depois dela. Conta de
+//      novo a cada relatório
 //   P  rodou push, abriu PR ou rodou os testes pesados
 //   R  worker cujo relatório não começa com PASS, ISSUES ou BLOCKED
 //   F  a transcrição não chegou ao fim
 //
 // Depois da tabela vêm a divisão do tempo, dos agentes e da thread, e os
-// comandos que mais demoraram, somados quando se repetem.
+// comandos que mais demoraram, somados quando se repetem. No fim vem a linha
+// "O que atrapalhou" de cada worker que escreveu algo diferente de "nada".
 //
 // Saída: 0 com a tabela; 2 se não achou a pasta de subagentes.
 
@@ -144,6 +147,21 @@ function timing(lines, slow) {
   return time;
 }
 
+// O texto do resultado de uma ferramenta.
+const textOf = (b) => (Array.isArray(b.content) ? b.content.map((x) => x.text || "").join("\n") : String(b.content || ""));
+// A linha "O que atrapalhou" de um relatório, ou nada se nada atrapalhou.
+function hindrance(report) {
+  const text = report.match(/o que atrapalhou\W*([\s\S]*)/i)?.[1].replace(/\s+/g, " ").trim() || "";
+  return /^nada\W*$/i.test(text) ? "" : text;
+}
+// A fatia pronta passou pela deslop: ela veio depois de um commit, e só o commit
+// com o que ela mudou veio em seguida.
+function cleaned(steps) {
+  const last = steps.lastIndexOf("deslop");
+  if (!steps.some((x) => x.commit)) return true;
+  return steps.slice(0, last + 1).some((x) => x.commit) && steps.slice(last + 1).filter((x) => x.commit).length <= 1;
+}
+
 const parse = (file) =>
   readFileSync(file, "utf8").split("\n").flatMap((line) => {
     try { return line ? [JSON.parse(line)] : []; } catch { return []; }
@@ -156,11 +174,14 @@ const k = (n) => (n / 1000).toFixed(n < 10000 ? 1 : 0);
 function summarize(file) {
   const meta = JSON.parse(readFileSync(file.replace(/\.jsonl$/, ".meta.json"), "utf8"));
   const type = String(meta.agentType || "?").replace(/^lugom:/, "");
-  const r = { file, type, desc: meta.description || "", out: 0, ctx: 0, cmd: 0, fail: 0, repeat: 0, commits: 0, deslop: 0, bare: 0, forbidden: 0, reports: 0, word: "" };
+  const r = { file, type, desc: meta.description || "", out: 0, ctx: 0, cmd: 0, fail: 0, repeat: 0, commits: 0, deslop: 0, forbidden: 0, reports: 0, word: "", hindered: [] };
   const seenMsg = new Set();
   const seenCmd = new Set();
-  let pendingDeslop = 0;
+  // Commits e chamadas da deslop, em ordem, separados por relatório.
+  const rounds = [[]];
+  let merging = false;
   let lastText = "";
+  let report = "";
   const lines = parse(file);
   r.time = timing(lines, slow);
   for (const x of lines) {
@@ -176,26 +197,45 @@ function summarize(file) {
       for (const b of content) {
         if (b.type === "text" && b.text.trim()) lastText = b.text;
         if (b.type !== "tool_use") continue;
-        if (b.name === "Skill" && /(^|:)deslop$/.test(b.input?.skill || "")) { r.deslop++; pendingDeslop++; }
-        if (b.name === "SubagentHandback") { r.reports++; lastText = b.input?.message || lastText; }
+        if (b.name === "Skill" && /(^|:)deslop$/.test(b.input?.skill || "")) { r.deslop++; rounds.at(-1).push("deslop"); }
+        if (b.name === "SubagentHandback") {
+          r.reports++;
+          report = String(b.input?.message || "");
+          if (hindrance(report)) r.hindered.push(hindrance(report));
+          rounds.push([]);
+        }
         if (b.name !== "Bash") continue;
         const c = String(b.input?.command || "");
         r.cmd++;
         if (seenCmd.has(c)) r.repeat++; else seenCmd.add(c);
         const shell = bare(c);
         if (FORBIDDEN.test(shell)) r.forbidden++;
-        if (/\bgit\s+commit\b(?!.*--no-edit)/.test(shell)) {
-          r.commits++;
-          if (pendingDeslop > 0) pendingDeslop = 0; else r.bare++;
+        if (/\bgit\s+merge\s+--abort\b/.test(shell)) merging = false;
+        if (/\bgit\s+commit\b/.test(shell)) {
+          if (!merging && !/\bgit\s+commit\b.*--no-edit/.test(shell)) rounds.at(-1).push({ commit: b.id });
+          merging = false;
         }
       }
     } else if (x.type === "user") {
-      for (const b of content) if (b.type === "tool_result" && b.is_error) r.fail++;
+      for (const b of content) {
+        if (b.type !== "tool_result") continue;
+        if (b.is_error) r.fail++;
+        const text = textOf(b);
+        if (/^Automatic merge failed/m.test(text)) merging = true;
+        // O git confirma o commit de um merge com "[branch hash] Merge ...".
+        if (/^\[\S+ [0-9a-f]{7,}\] Merge /m.test(text)) {
+          for (const steps of rounds) {
+            const i = steps.findIndex((x) => x.commit === b.tool_use_id);
+            if (i >= 0) steps.splice(i, 1);
+          }
+        }
+      }
     }
   }
-  r.word = (lastText.trim().split(/[\s:.,]/)[0] || "-").slice(0, 10);
+  r.commits = rounds.flat().filter((x) => x.commit).length;
+  r.word = ((report || lastText).replace(/^[\s#*_`>]+/, "").split(/[\s:.,*_`]/)[0] || "-").slice(0, 10);
   const flags = [];
-  if (type === "worker" && r.bare > 0) flags.push("D");
+  if (type === "worker" && !rounds.every(cleaned)) flags.push("D");
   if (r.forbidden > 0) flags.push("P");
   if (type === "worker" && !/^(PASS|ISSUES|BLOCKED)$/.test(r.word)) flags.push("R");
   if (meta.finished === false) flags.push("F");
@@ -236,4 +276,7 @@ console.log("\nComandos que mais demoraram (soma em segundos, vezes, tipo, coman
 for (const s of [...slow.values()].sort((a, b) => b.ms - a.ms).slice(0, 10)) {
   console.log(`  ${String(Math.round(s.ms / 1000)).padStart(5)}  ${s.times}x  ${s.kind}  ${s.label}`);
 }
+const hindered = rows.filter((r) => r.type === "worker" && r.hindered.length);
+if (hindered.length) console.log("\nO que atrapalhou os workers:");
+for (const r of hindered) for (const t of r.hindered) console.log(`  ${r.desc}: ${t.length > 400 ? `${t.slice(0, 400)}…` : t}`);
 console.log(`\nTranscrições: ${dir}/agent-<agente>.jsonl`);

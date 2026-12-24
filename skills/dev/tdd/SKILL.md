@@ -29,9 +29,9 @@ Se o briefing traz a lista de comportamentos que viram testes, teste só esses. 
 5. **Rode de novo.** O teste passa, e os testes leves dos arquivos que você mudou continuam verdes.
 6. **Repita** com o próximo comportamento.
 
-Não escreva todos os testes primeiro e todo o código depois. Um teste, um pedaço de código, e o próximo teste aprende com o anterior.
+Todo teste novo precisa de uma **falha vista**. O ciclo dá essa falha antes do código. Se um teste nasceu junto com o código ou depois dele, tire do código a regra que o teste cobre, veja o teste falhar e ponha a regra de volta. Na correção de um bug não há essa saída: a reprodução falha antes da correção.
 
-Refatorar não faz parte do ciclo. Com os testes verdes, a limpeza do que você escreveu é da skill `lugom:deslop`, antes do commit.
+Refatorar não faz parte do ciclo. Com os testes verdes, a limpeza do que você escreveu é da skill `lugom:deslop`, com o código pronto.
 
 ## Testes baratos
 
@@ -40,7 +40,7 @@ Refatorar não faz parte do ciclo. Com os testes verdes, a limpeza do que você 
 - **Teste pela interface pública.** Use o que quem chama o código consegue ver: retorno, erro, estado que dá para ler de volta, efeito em um sistema externo. Não teste funções internas.
 - **O valor esperado vem de fora do código.** Um valor conhecido, um exemplo feito à mão, a decisão do usuário. Um teste que recalcula o resultado do mesmo jeito que o código passa sempre e não prova nada.
 - **Mock só na fronteira, e fiel.** O mock devolve o que a dependência real devolveria. Tire esse comportamento de uma resposta gravada, da documentação ou dos tipos da dependência.
-- **Teste que não pega nada sai.** Quebre o comportamento de propósito. Se o teste continua passando, apague ou reescreva o teste.
+- **Teste que não pega nada sai.** Se o teste continua passando sem a regra que ele cobre, apague ou reescreva o teste.
 
 ## Quando o teste não compensa
 
@@ -60,6 +60,6 @@ Não force um teste quando ele exige uma montagem grande, mocks frágeis, infrae
 
 Relate a evidência, não só o resultado:
 
-- qual teste falhava antes e com qual falha;
+- qual teste você viu falhar, com qual falha, e se foi antes do código ou tirando a regra;
 - qual execução passa depois;
-- se não deu para mostrar a falha antes, o porquê e qual checagem você usou no lugar.
+- se não deu para ver a falha, o porquê e qual checagem você usou no lugar.
