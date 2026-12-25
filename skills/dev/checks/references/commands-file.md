@@ -13,7 +13,7 @@ evidência: <como gerar e onde fica>
 limpeza do worktree: <comando>
 ```
 
-- **`preparo`**: para o projeto que gera código antes de checar, como um cliente de banco ou tipos gerados. Roda antes dos leves e dos pesados, sempre que a base da branch mudar. Também cria o banco do worktree.
+- **`preparo`**: o que um worktree novo precisa antes do primeiro teste. Instala as dependências e gera o código que as checagens usam, como um cliente de banco ou tipos gerados. Roda antes dos leves e dos pesados, sempre que a base da branch mudar. Também cria o banco do worktree.
 - **`leve na fila`**: a fila vai escrita dentro do comando, porque os agentes copiam o comando do jeito que ele está no arquivo. Escreva `heavy-check.sh` sem o caminho: cada agente acha o script na pasta da skill.
 - **`integração leve`**: obrigatória. Traz a integração que cumpre as três condições abaixo, ou `nenhum`.
 - **`limpeza do worktree`**: para o projeto em que cada worktree cria algo fora da própria pasta, como um banco. Roda dentro do worktree, antes de ele ser removido.
@@ -38,4 +38,4 @@ Um teste que precisa de banco só é leve quando cumpre as três condições:
 
 ## Completar
 
-Se o arquivo já existe e falta o prazo por teste, a linha `leve na fila`, a linha `integração leve` ou a duração de um comando, meça, complete e faça commit. Se a checagem de tipos, o lint de pasta ou o build estiverem no `leve`, mude para `leve na fila`.
+Se o arquivo já existe e falta a instalação das dependências no `preparo`, o prazo por teste, a linha `leve na fila`, a linha `integração leve` ou a duração de um comando, meça, complete e faça commit. Se a checagem de tipos, o lint de pasta ou o build estiverem no `leve`, mude para `leve na fila`.

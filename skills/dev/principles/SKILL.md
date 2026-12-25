@@ -6,7 +6,7 @@ user-invocable: false
 
 # Principles
 
-Cada linha diz quando usar um princípio. O nome do princípio leva ao arquivo dele. Leia o arquivo inteiro antes de aplicar o princípio. Na sua resposta, diga o nome do princípio que você aplicou.
+Cada linha diz quando usar um princípio. O nome do princípio leva ao arquivo dele. Leia o arquivo inteiro antes de aplicar o princípio.
 
 **Núcleo**
 

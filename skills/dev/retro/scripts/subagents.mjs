@@ -41,7 +41,7 @@
 //
 // Saída: 0 com a tabela; 2 se não achou a pasta de subagentes.
 
-import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync, statSync, openSync, readSync, closeSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 
@@ -162,10 +162,31 @@ function cleaned(steps) {
   return steps.slice(0, last + 1).some((x) => x.commit) && steps.slice(last + 1).filter((x) => x.commit).length <= 1;
 }
 
-const parse = (file) =>
-  readFileSync(file, "utf8").split("\n").flatMap((line) => {
-    try { return line ? [JSON.parse(line)] : []; } catch { return []; }
-  });
+// Entrega uma linha da transcrição por vez. A de uma sessão longa passa do
+// tamanho máximo de uma string do Node e não cabe em uma leitura só.
+function* parse(file) {
+  const fd = openSync(file, "r");
+  const chunk = Buffer.alloc(1 << 20);
+  let rest = [];
+  const line = (parts) => {
+    try { return JSON.parse(Buffer.concat(parts).toString("utf8")); } catch { return null; }
+  };
+  try {
+    for (let n; (n = readSync(fd, chunk, 0, chunk.length, null)) > 0;) {
+      let from = 0;
+      for (let at; (at = chunk.subarray(0, n).indexOf(10, from)) >= 0; from = at + 1) {
+        const x = line([...rest, chunk.subarray(from, at)]);
+        rest = [];
+        if (x) yield x;
+      }
+      rest.push(Buffer.from(chunk.subarray(from, n)));
+    }
+    const x = line(rest);
+    if (x) yield x;
+  } finally {
+    closeSync(fd);
+  }
+}
 const total = (time) => KINDS.reduce((a, x) => a + time[x], 0);
 const min = (ms) => (ms / 60000).toFixed(ms < 600000 ? 1 : 0);
 const slow = new Map();
@@ -182,9 +203,8 @@ function summarize(file) {
   let merging = false;
   let lastText = "";
   let report = "";
-  const lines = parse(file);
-  r.time = timing(lines, slow);
-  for (const x of lines) {
+  r.time = timing(parse(file), slow);
+  for (const x of parse(file)) {
     const content = x.message?.content;
     if (!Array.isArray(content)) continue;
     if (x.type === "assistant") {

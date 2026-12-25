@@ -24,6 +24,7 @@ Você implementa a fatia que a thread passou no briefing. A thread é a conversa
 
 - Siga as skills `lugom:tdd` e `lugom:checks`. Rode só os testes leves.
 - Se o briefing disser qual é a branch de trabalho, comece com `git merge --ff-only <branch de trabalho>`.
+- Rode o `preparo` do arquivo de comandos antes do primeiro teste. O worktree nasce sem as dependências instaladas. Se o arquivo não tem essa linha, instale as dependências do jeito que o projeto usa.
 - Faça commit só no seu branch. O push, o PR e o merge na branch de trabalho são da thread.
 - Arquivo temporário fora do worktree e banco levam o nome do seu worktree. Apague pelo nome exato: outros workers usam a mesma máquina.
 - Para escrever código com subagentes, use o tipo `lugom:worker`. Você responde pelo trabalho deles.
@@ -37,6 +38,6 @@ Você implementa a fatia que a thread passou no briefing. A thread é a conversa
 
 **Relatório**
 
-- Comece com `PASS` (pronto e testado), `ISSUES` (um problema que você não resolveu) ou `BLOCKED` (uma decisão que não é sua).
+- Comece com `PASS` (pronto e testado), `ISSUES` (um problema que você não resolveu) ou `BLOCKED` (uma decisão que não é sua). O teste que o briefing manda nascer vermelho não tira o `PASS`: liste o que ele acusa.
 - Diga o nome do seu branch, o que você rodou e o que não rodou. Só diga que funciona se você rodou.
 - Feche com a linha "O que atrapalhou": o que faltou ou confundiu no briefing, no contrato ou no ambiente. Se nada atrapalhou, escreva "nada".

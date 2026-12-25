@@ -16,13 +16,15 @@ Primeiro veja se o atalho vale: uma mudança de poucas linhas em um arquivo e no
 
 Fora do atalho, siga os sete passos:
 
-1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas. Chame a ferramenta Skill com `lugom:checks` antes de rodar o primeiro teste.
+1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas. O resumo de contexto apaga o texto do playbook: depois de um resumo, leia o arquivo de novo. Chame a ferramenta Skill com `lugom:checks` antes de rodar o primeiro teste.
 2. **Feche as decisões.** Se sobrar decisão que é do usuário, chame a ferramenta Skill com `lugom:grilling`. Se a dúvida se resolve rodando algo, siga `playbooks/prototype.md` em vez de perguntar.
 3. **Defina a forma.** Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`.
 4. **Delegue.** Chame a ferramenta Skill com `lugom:swarm`. Ela corta o trabalho em fatias, inicia os workers e junta os resultados.
 5. **Revise.** Chame a ferramenta Skill com `lugom:break-it`. Um achado provado vai para um worker, com o comando do achado e a saída que ele deve dar depois da correção. Se uma decisão mudou essa saída, escreva a nova no briefing, porque a reprodução do revisor ainda espera a antiga. Peça a correção do tipo de falha, não só da linha: o worker procura a mesma falha no resto da mudança e corrige todas as ocorrências. Depois da correção, rode de novo o comando do achado e confirme que a falha sumiu. Se a correção reescreveu o módulo em vez de consertar o trecho, chame `lugom:break-it` de novo, só para esse módulo. Se a terceira revisão do mesmo módulo ainda provar um achado, não mande outra correção: o problema está na forma. Chame a ferramenta Skill com `lugom:architect` e redesenhe o módulo.
 6. **Prove.** O comportamento que mudou tem de rodar de verdade, de preferência por script. Se o projeto tem uma skill `verify-<app>`, siga essa skill.
-7. **Pare e relate.** Diga o que ficou pronto, o que foi provado e o que falta. Quando o usuário disser que a tarefa terminou, siga `playbooks/opening-a-pr.md`.
+7. **Pare e relate.** Diga o que ficou pronto, o que foi provado e o que falta. Quando o usuário disser que a tarefa terminou, siga `playbooks/opening-a-pr.md`. "Abre o PR" e "sobe isso" também dizem que ela terminou.
+
+Um pedido novo na mesma sessão é outra tarefa. Volte ao começo: veja se o atalho vale e, se não valer, siga os sete passos de novo, com a revisão.
 
 Se nenhum playbook servir, siga estes sete passos.
 
@@ -76,7 +78,8 @@ Escolha um playbook e copie os passos dele para a lista de tarefas. Os outros ar
 | Feature | `playbooks/feature.md` | Um comportamento novo |
 | Bug fix | `playbooks/bug-fix.md` | Algo funcionava, ou deveria funcionar, e não funciona |
 | Refactoring | `playbooks/refactoring.md` | A estrutura muda e o comportamento não |
+| UI review | `playbooks/ui-review.md` | Rever ou ajustar telas que já existem, junto com o usuário |
 | Perf issue | `playbooks/perf-issue.md` | Algo está lento ou gastando demais, e a correção precisa de medição |
 | Large change | `playbooks/large-change.md` | O trabalho não cabe em uma tarefa, ou o repositório já tem `.claude/lugom-phases.md` |
-| Opening a PR | `playbooks/opening-a-pr.md` | O usuário disse que a tarefa terminou |
+| Opening a PR | `playbooks/opening-a-pr.md` | O usuário disse que a tarefa terminou, ou pediu o push ou o PR |
 | Worktree cleanup | `playbooks/worktree-cleanup.md` | O disco encheu ou os worktrees se acumularam |

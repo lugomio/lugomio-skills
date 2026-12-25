@@ -1,6 +1,6 @@
 ### Opening a PR
 
-Siga este playbook só quando o usuário disser que a tarefa terminou. Antes disso, nada vai para o GitHub.
+Siga este playbook só quando o usuário disser que a tarefa terminou ou pedir o push ou o PR. Antes disso, nada vai para o GitHub.
 
 1. Confira a branch. Deixe fora dela o trabalho não relacionado. Confira também se o autor dos commits e a conta que vai abrir o PR são os que o usuário quer.
 2. Rode os testes pesados uma vez, chamando a ferramenta Skill com `lugom:checks`. Se eles falharem, só continue depois de passarem. Se o projeto não tem testes pesados, diga isso no PR.
