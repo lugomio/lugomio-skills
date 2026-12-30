@@ -6,7 +6,7 @@ Só a conversa principal cria ou muda este arquivo. Ele fica em `.claude/rules/l
 # Testes do projeto, usados pela skill checks do lugom.
 preparo: <comando>
 leve: <teste filtrado, com o lugar do filtro de arquivo e a pasta de onde o caminho do filtro é contado>  # <duração>
-leve na fila: heavy-check.sh queue -- bash -o pipefail -c '<checagem de tipos, lint de pasta e build>'  # <duração>
+leve na fila: heavy-check.sh queue -- <checagem de tipos> --also <lint de pasta> --also <build>  # <duração>
 integração leve: <comando por arquivo, ou nenhum>  # <duração>
 pesado: <comando>  # <duração>
 evidência: <como gerar e onde fica>
@@ -29,7 +29,7 @@ Um teste que precisa de banco só é leve quando cumpre as três condições:
 1. Levante os comandos pelo repositório: scripts de pacote, Makefile, configuração de CI e documentação. Não pergunte o que você consegue ver. Os passos de geração que o CI roda antes das checagens vão para `preparo`.
 2. Separe em leve e pesado pela tabela da skill. Um teste de unidade que demora dez minutos é pesado. A suíte inteira de integração também.
 3. Ponha os prazos, sem perguntar ao usuário:
-   - Todo comando leva um prazo total, com um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI. No `leve na fila`, o prazo vai dentro das aspas, para a espera não contar.
+   - Todo comando leva um prazo total, com um comando de prazo na frente: um teste preso segura a execução inteira, e depois o CI. No `leve na fila`, o prazo vai na frente de cada comando, depois do `--` e de cada `--also`, para a espera não contar.
    - O `leve` leva também um prazo por teste, na opção do executor de testes. Rode os leves uma vez e parta do teste mais lento que passa, com folga para uma máquina ocupada. O prazo existe para derrubar o teste travado, não o lento.
    - Para o `pesado`, use o tempo do histórico do CI, com folga. Sem histórico, comece com um prazo largo e ajuste depois da primeira execução.
 4. Anote ao lado de cada comando quanto ele demorou.

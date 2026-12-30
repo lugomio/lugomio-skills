@@ -25,4 +25,4 @@ Olhe o diff inteiro da branch, com `git diff <base>...HEAD`. Se houver mudança 
 
 - Não mude o comportamento, a não ser que você esteja corrigindo um bug claro.
 - Prefira edições pequenas e focadas a reescritas grandes.
-- Deixe o resumo final curto: de 1 a 3 frases, mais uma linha para cada comentário que é sintoma.
+- Deixe o resumo final curto: de 1 a 3 frases, mais uma linha para cada comentário que é sintoma. Diga quantos arquivos o diff tem e quantos você leu.

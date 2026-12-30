@@ -15,7 +15,7 @@ Tire estas respostas da base de código. Pergunte ao usuário só o que você n�
 
 - **Superfície:** em que o usuário mexe de verdade? Uma UI web, uma CLI/TUI, um app desktop, uma API, um app móvel, uma biblioteca? Um repositório pode ter várias. Escolha a principal e anote as outras.
 - **Rodar:** como o app inicia localmente? Prefira o comando de desenvolvimento que está documentado no próprio repositório (scripts de pacote, Makefile, início rápido do README). Anote portas, variáveis de ambiente, dados iniciais, autenticação.
-- **Conduzir:** como um agente consegue interagir com o app por programa? Primeiro olhe os aparatos que já existem: specs de Playwright/Cypress, scripts expect, helpers de PTY, endpoints que dá para chamar com curl, uma porta de debug. Só depois escolha uma receita genérica: navegador/CDP para web e Electron, um aparato de tmux/PTY para CLI/TUI, HTTP puro para serviços.
+- **Conduzir:** como um agente consegue interagir com o app por programa? Primeiro olhe os aparatos que já existem: specs de Playwright/Cypress, scripts expect, helpers de PTY, endpoints que dá para chamar com curl, uma porta de debug. Só depois escolha uma receita genérica: navegador/CDP para web e Electron, a skill `lugom:control-mobile` para celular, um aparato de tmux/PTY para CLI/TUI, HTTP puro para serviços.
 - **Observar:** que evidência dá para capturar? Capturas de tela, transcrições de terminal, corpos de resposta, logs, códigos de saída, estado do banco.
 - **Isolar:** duas instâncias conseguem rodar lado a lado (portas, diretórios de dados, perfis)? Se não conseguem, diga isso na skill gerada. É melhor se recusar a controlar uma instância compartilhada que já está em uso do que corromper a sessão do usuário.
 

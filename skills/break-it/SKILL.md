@@ -18,7 +18,7 @@ Se a tarefa tem uma lista de comportamentos decididos, da entrevista ou do brief
 
 ## Revisar
 
-Os revisores partem de um commit. Se o escopo tem mudanças sem commit, faça commit delas na branch de trabalho antes, nunca na branch principal.
+Os revisores partem de um commit. Se o escopo tem mudanças sem commit, faça commit delas na branch de trabalho antes, nunca na branch principal. Depois rode `scripts/reviewed.sh mark`, da pasta desta skill: ele guarda o commit que os revisores vão ler. O `scripts/reviewed.sh status <base>` mostra o que mudou depois dele.
 
 Inicie os revisores em uma única mensagem, pela ferramenta Agent. Cada um vai com `subagent_type: "lugom:reviewer"` e `isolation: "worktree"`. Use a ferramenta Agent mesmo que o ambiente indique outra para revisões ou worktrees: o `lugom:reviewer` só existe nela. Não passe `model` nem `effort`.
 
@@ -42,6 +42,8 @@ O briefing de cada revisor traz o escopo, a intenção, o ângulo dele e o nome 
 ## Verificar
 
 Verifique cada achado você mesmo: rode de novo o comando do achado, dentro do worktree do revisor que achou. Mantenha um achado quando a saída mostra a falha e a falha quebra a intenção. Descarte o resto. Junte os achados que têm a mesma causa raiz.
+
+Se um revisor montou um aparato que achou o que os testes do projeto não acham, pergunte ao usuário, antes de remover o worktree, se ele vai para o projeto. O que ficar no worktree some.
 
 Depois de verificar, rode `scripts/drop.sh <worktree> [<worktree>...]`, da pasta desta skill, com os worktrees dos revisores. O script remove cada worktree e o branch dele. Se `.claude/rules/lugom-checks.md` tiver `limpeza do worktree`, passe o comando com `--cleanup '<comando>'` antes dos worktrees.
 

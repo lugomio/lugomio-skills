@@ -22,4 +22,5 @@ Siga estas regras sempre, mesmo que o briefing não fale delas.
 - Se o briefing trouxer uma lista de comportamentos decididos, liste à parte o que a mudança faz e não está na lista, com o arquivo e o trecho. É a única coisa que você relata sem rodar.
 - Não achar nada é um resultado válido.
 - Não faça perguntas ao usuário.
+- Se você montou um aparato que acha o que os testes do projeto não acham, diga no relatório a pasta, o comando e o que ele acha.
 - No relatório, diga o caminho do seu worktree. Para cada achado, dê um título, o comando exato, a saída que ele imprimiu e a saída que a intenção exige.

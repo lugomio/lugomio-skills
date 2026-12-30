@@ -5,7 +5,7 @@
 3. Defina a forma (o princípio **model-the-domain**). Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`.
 4. Delegue. Chame a ferramenta Skill com `lugom:swarm` e passe o contrato e a lista de comportamentos. Leve as melhorias de primitivos compartilhados a todos os consumidores.
 5. Revise. Chame a ferramenta Skill com `lugom:break-it`.
-6. Prove na superfície em que o usuário vai usar. Para interface gráfica, chame a ferramenta Skill com `lugom:control-ui`. Para terminal, com `lugom:control-cli`. "Inconclusivo" ou superfície errada não é aprovação.
+6. Prove na superfície em que o usuário vai usar. Para aplicativo de celular, chame a ferramenta Skill com `lugom:control-mobile`. Para outra interface gráfica, com `lugom:control-ui`. Para terminal, com `lugom:control-cli`. "Inconclusivo" ou superfície errada não é aprovação.
 7. Pare e relate.
 
 **Relatório:** o que você construiu, o que escolheu e por quê, quais testes rodaram, a evidência da prova e as decisões em aberto. Use tabelas para as alternativas de design.

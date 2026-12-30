@@ -14,7 +14,7 @@
 //   modelo     minutos do modelo pensando e escrevendo
 //   teste      minutos rodando testes
 //   build      minutos de build, checagem de tipos, lint e instalação
-//   espera     minutos em `sleep` ou esperando outro agente
+//   espera     minutos em `sleep`, na fila do heavy-check ou esperando outro agente
 //
 //   saída      tokens que o agente escreveu, em milhares
 //   ctx        maior contexto que ele chegou a carregar, em milhares
@@ -76,6 +76,8 @@ const RUNNER = /\s--test\b|\b(npm|pnpm|yarn|bun|make|turbo|nx|deno|cargo|go|dotn
 const BUILD = /\b(npm|pnpm|yarn|bun)\b[^|;&\n]*\b(ci|i|install|build|typecheck|type-check|lint|check|generate)\b|\b(tsc|eslint|biome|knip|webpack)\b|\b(vite|next|docker|cargo|go|make|turbo|nx)\b[^|;&\n]*\bbuild\b/;
 const WAIT_TOOLS = new Set(["Agent", "Task", "TaskOutput", "Monitor", "Workflow"]);
 const KINDS = ["modelo", "teste", "build", "espera", "outros"];
+const QUEUED = /^heavy-check: a vez chegou depois de (\d+) s/m;
+const CUT = /^heavy-check: na fila, com \d+ na frente/m;
 
 const SHELL = [["teste", RUNNER], ["build", BUILD], ["espera", /\bsleep\s+[\d$]/]];
 const noHeredoc = (c) => c.replace(/<<-?\s*(['"]?)(\w+)\1[\s\S]*?\n\s*\2\b/g, "");
@@ -116,11 +118,17 @@ function timing(lines, slow) {
       open.delete(b.tool_use_id);
       // A resposta do usuário a uma pergunta não é tempo de trabalho.
       const kind = call.b.name === "AskUserQuestion" ? null : kindOf(call.b.name, call.b.input);
-      spans.push([call.at, at, kind]);
+      // O que o comando passou na fila do heavy-check é espera, não teste nem build.
+      // Uma chamada cortada antes da vez é espera inteira.
+      const said = textOf(b);
+      const queued = QUEUED.exec(said)?.[1] ?? (CUT.test(said) ? Infinity : 0);
+      const turn = call.at + Math.min(at - call.at, 1000 * queued);
+      if (turn > call.at) spans.push([call.at, turn, "espera"]);
+      spans.push([turn, at, kind]);
       if (call.b.name !== "Bash") continue;
       const label = labelOf(String(call.b.input?.command || ""), kind);
       const s = slow.get(label) || { ms: 0, times: 0, kind, label };
-      s.ms += at - call.at;
+      s.ms += at - turn;
       s.times++;
       slow.set(label, s);
     }

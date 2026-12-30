@@ -31,7 +31,7 @@ Você implementa a fatia que a thread passou no briefing. A thread é a conversa
 
 **Fechamento, nesta ordem**
 
-1. Com a fatia ou a correção inteira em commits, chame a ferramenta Skill com `lugom:deslop` uma vez, sobre o diff inteiro do branch. O que ela mudar vira o último commit.
+1. Com a fatia ou a correção inteira em commits e os testes leves verdes, chame a ferramenta Skill com `lugom:deslop` uma vez, sobre o diff inteiro do branch. O que ela mudar vira o último commit.
 2. Rode `git merge <branch de trabalho>` uma vez, resolva os conflitos e confira com `git status` que não sobrou nenhum. Se a branch andar depois disso, relate assim mesmo.
 3. Rode os testes leves.
 4. Relate. Quem revisa o seu trabalho é a thread.

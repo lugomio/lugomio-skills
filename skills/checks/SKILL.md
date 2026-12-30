@@ -24,7 +24,8 @@ Se o arquivo não existe, está incompleto ou traz a checagem de tipos, o lint d
 
 - Rode só para os arquivos que você mudou. Uma unidade de trabalho termina com os leves verdes.
 - Depois de juntar o trabalho de vários agentes, rode para todos os arquivos que a branch de trabalho mudou em relação à base.
-- Checagem de tipos, lint de pasta e build rodam na fila da máquina, juntos em uma chamada só: `scripts/heavy-check.sh queue -- bash -o pipefail -c '<comandos>'`. Se o arquivo do projeto traz um deles sem a fila, ponha a fila na frente. Vários agentes rodando isso ao mesmo tempo esgotam a memória. Teste filtrado, de segundos, roda fora da fila.
+- Checagem de tipos, lint de pasta e build rodam na fila da máquina, juntos em uma chamada só: `scripts/heavy-check.sh queue -- <comando> --also <comando>`. Todos rodam, mesmo que o primeiro falhe. Comando com `&&`, pipe ou variável na frente vai dentro de `bash -o pipefail -c '<comando>'`. Se o arquivo do projeto traz um deles sem a fila, ponha a fila na frente. Vários agentes rodando isso ao mesmo tempo esgotam a memória. Teste filtrado, de segundos, roda fora da fila.
+- O prazo vai dentro de cada comando. Um `timeout` em volta da fila conta a espera e derruba o comando antes da vez dele. Se a ferramenta cortar a espera, rode o mesmo comando de novo: o lugar na fila fica guardado.
 - Se cortar a saída com um pipe, como `| tail`, rode antes `set -o pipefail`. Sem isso, a falha some.
 
 ## Testes pesados

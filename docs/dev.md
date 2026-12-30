@@ -47,7 +47,8 @@ também dispara o CI. O PR abre uma vez, pronto para revisão.
    subagentes. Só os subagentes existem em todo app: para os outros, diga a alternativa.
    Não cite a ferramenta de um app pelo nome.
 9. **Nada de stack nem de onde roda.** As skills falam só de fluxo. Não citam linguagem,
-   framework, plataforma, nuvem nem máquina.
+   framework, plataforma, nuvem nem máquina. As skills `control-*` são a exceção: cada uma é
+   dona de uma superfície e pode citar as ferramentas dela.
 10. **Estrutura vale mais que regra escrita.** O que um script, um lint ou um teste consegue
     garantir não vira frase em `AGENTS.md` nem em skill.
 

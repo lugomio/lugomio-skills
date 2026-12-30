@@ -34,7 +34,8 @@ Se nenhum playbook servir, siga estes sete passos.
 | Situação | Skill |
 | - | - |
 | Rodar lint, tipos ou testes | `lugom:checks` |
-| Entrega com interface gráfica | `lugom:control-ui` |
+| Entrega que roda em celular | `lugom:control-mobile` |
+| Entrega com outra interface gráfica | `lugom:control-ui` |
 | Entrega de programa de terminal | `lugom:control-cli` |
 | Antes de entregar código que você mesmo escreveu | `lugom:deslop` |
 | Escrever ou editar uma skill, um playbook, um `AGENTS.md` ou um briefing | `lugom:writing-for-agents` |
