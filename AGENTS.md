@@ -1,14 +1,10 @@
 # AGENTS.md
 
 Repositório de skills no formato Agent Skills, distribuídas como o plugin `lugom`
-(marketplace `lugomio-skills`). O plugin é feito primeiro para o Claude Code; Codex e
-ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez em
-`skills/<grupo>/<nome>/`.
-
-| Grupo | Conteúdo | Ferramentas |
-| - | - | - |
-| `skills/dev` | Fluxo de desenvolvimento: roteador, playbooks e skills que ele chama | Claude Code |
-| `skills/resources` | Skills de recurso para tarefas específicas, autocontidas | Claude Code, Codex, ChatGPT |
+(marketplace `lugomio-skills`). O plugin é feito primeiro para o Claude Code. O Codex e o
+ChatGPT recebem o mesmo plugin inteiro. Cada skill é escrita uma única vez em
+`skills/<nome>/`. A que só funciona no Claude Code leva
+`compatibility: "Só para o Claude Code."`.
 
 ## Regras
 
@@ -29,19 +25,18 @@ ChatGPT recebem só as skills de recurso. Cada skill é escrita uma única vez e
 | Tarefa | Arquivo |
 | - | - |
 | Criar ou editar uma skill | [docs/skills.md](docs/skills.md) |
-| Criar ou editar qualquer coisa em `skills/dev` | [docs/dev.md](docs/dev.md), além de `docs/skills.md` |
+| Criar ou editar uma skill do fluxo de desenvolvimento, um playbook ou um agente | [docs/dev.md](docs/dev.md), além de `docs/skills.md` |
 | Mexer em manifestos, versão ou ícone | [docs/plugin.md](docs/plugin.md) |
 
 ## Estrutura
 
 ```
-skills/dev/<nome>/        skills de fluxo de desenvolvimento
-skills/dev/thread/       roteador do fluxo de dev, com playbooks/
-skills/dev/principles/   princípios de engenharia, um arquivo cada
-skills/dev/swarm/        divisão em fatias, workers em paralelo e junção
-skills/dev/architect/    tipos, assinaturas e módulos antes do código
+skills/<nome>/           uma pasta por skill
+skills/thread/           roteador do fluxo de dev, com playbooks/
+skills/principles/       princípios de engenharia, um arquivo cada
+skills/swarm/            divisão em fatias, workers em paralelo e junção
+skills/architect/        tipos, assinaturas e módulos antes do código
 agents/                  agentes do plugin (worker, reviewer)
-skills/resources/<nome>/  skills de recurso
 docs/                    referência para agentes, lida sob demanda
 assets/icon.png          ícone do plugin
 scripts/                 validador e empacotador
@@ -51,4 +46,4 @@ scripts/                 validador e empacotador
 
 - `node scripts/validate.mjs`: rode depois de qualquer alteração.
 - `claude plugin validate .`: valida o plugin no Claude Code.
-- `./scripts/package.sh`: gera `dist/<nome>.zip` por skill de `skills/resources`.
+- `./scripts/package.sh`: gera `dist/<nome>.zip` por skill, menos as só para o Claude Code.

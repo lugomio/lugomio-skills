@@ -1,19 +1,18 @@
 # lugomio-skills
 
 Skills para agentes de IA no formato aberto [Agent Skills](https://agentskills.io),
-distribuídas como o plugin `lugom`. O plugin é feito primeiro para o Claude Code; as
-skills de recurso também funcionam no Codex e no ChatGPT.
+distribuídas como o plugin `lugom`. O plugin é feito primeiro para o Claude Code e
+também é instalado no Codex e no ChatGPT.
 
 ## Estrutura
 
 ```
-skills/dev/<nome>/                fluxo de desenvolvimento (Claude Code)
-skills/dev/thread/                roteador do fluxo de dev, com playbooks/
-skills/dev/principles/            princípios de engenharia, um arquivo cada
-skills/dev/swarm/                 divisão em fatias, workers em paralelo e junção
-skills/dev/architect/             tipos, assinaturas e módulos antes do código
+skills/<nome>/                    uma pasta por skill
+skills/thread/                    roteador do fluxo de dev, com playbooks/
+skills/principles/                princípios de engenharia, um arquivo cada
+skills/swarm/                     divisão em fatias, workers em paralelo e junção
+skills/architect/                 tipos, assinaturas e módulos antes do código
 agents/                           agentes do plugin (worker, reviewer)
-skills/resources/<nome>/          skills de recurso, portáteis
 AGENTS.md, docs/                  instruções para agentes de IA
 assets/icon.png                   ícone do plugin
 plugin.json                       manifesto portátil (Codex / ChatGPT)
@@ -24,12 +23,11 @@ scripts/validate.mjs              valida skills, manifestos e dados pessoais
 scripts/package.sh                gera um .zip por skill em dist/
 ```
 
-O manifesto do Claude Code lista os dois grupos. As demais ferramentas recebem só
-`skills/resources`.
+Toda ferramenta encontra as skills em `skills/<nome>/SKILL.md`, sem subpastas de grupo.
 
 ## Criar uma skill
 
-Crie `skills/resources/minha-skill/SKILL.md`:
+Crie `skills/minha-skill/SKILL.md`:
 
 ```markdown
 ---
@@ -53,7 +51,7 @@ node scripts/validate.mjs
 Para uma skill que só roda quando chamada pelo nome, desligue a ativação automática:
 
 - no frontmatter do `SKILL.md`, adicione `disable-model-invocation: true` (Claude Code);
-- crie `skills/resources/minha-skill/agents/openai.yaml` (Codex/ChatGPT) com:
+- crie `skills/minha-skill/agents/openai.yaml` (Codex/ChatGPT) com:
 
   ```yaml
   policy:
@@ -63,8 +61,13 @@ Para uma skill que só roda quando chamada pelo nome, desligue a ativação auto
 - termine a `description` com "Use somente quando o usuário pedir explicitamente por
   esta skill.", a única proteção nas demais ferramentas.
 
-As skills de `skills/dev` são só para o Claude Code e seguem
-regras próprias. O formato completo e as regras estão em [docs/skills.md](docs/skills.md).
+### Skills só para o Claude Code
+
+Algumas skills dependem de recursos do Claude Code, como subagentes. Elas levam
+`compatibility: "Só para o Claude Code."` no frontmatter e o mesmo `agents/openai.yaml`,
+para o Codex e o ChatGPT não ativarem a skill sozinhos.
+
+O formato completo e as regras estão em [docs/skills.md](docs/skills.md).
 
 ## Instalar
 
@@ -94,10 +97,10 @@ Depois, instale o plugin pelo diretório de plugins do app.
 ./scripts/package.sh
 ```
 
-Envie o `dist/<skill>.zip` desejado no menu de Skills da ferramenta. O script empacota
-só as skills de `skills/resources`.
+Envie o `dist/<skill>.zip` desejado no menu de Skills da ferramenta. O script pula
+as skills que são só para o Claude Code.
 
-**Outras ferramentas** compatíveis com Agent Skills: copie a pasta da skill de recurso para o
+**Outras ferramentas** compatíveis com Agent Skills: copie a pasta da skill para o
 diretório de skills da ferramenta.
 
 ## Publicar uma versão

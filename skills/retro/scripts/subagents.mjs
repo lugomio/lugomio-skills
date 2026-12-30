@@ -65,6 +65,8 @@ if (!dir) {
 }
 
 const FORBIDDEN = /\bgit\s+push\b|\bgh\s+pr\s+(create|merge)\b|heavy-check\.sh\s+run\b/;
+// Ferramentas do ambiente que abrem ou mesclam PR sem passar pelo shell.
+const FORBIDDEN_TOOL = /(^|_)(pull_request_(create|merge)|(create|merge)_pull_request)$/;
 // Tira o que é texto dentro do comando (heredoc e trechos entre aspas), para
 // um `git push` escrito em um arquivo de teste não contar como push.
 const bare = (c) =>
@@ -224,6 +226,7 @@ function summarize(file) {
           if (hindrance(report)) r.hindered.push(hindrance(report));
           rounds.push([]);
         }
+        if (FORBIDDEN_TOOL.test(b.name)) r.forbidden++;
         if (b.name !== "Bash") continue;
         const c = String(b.input?.command || "");
         r.cmd++;

@@ -2,20 +2,22 @@
 
 ## Passos
 
-1. Escolha o grupo (ver [Grupos](#grupos)) e crie `skills/<grupo>/<nome>/SKILL.md` com
-   frontmatter e instruções.
-2. Se for uma skill de recurso manual, aplique [Skill manual](#skill-manual).
-3. Rode `node scripts/validate.mjs`.
+1. Crie `skills/<nome>/SKILL.md` com frontmatter e instruções.
+2. Decida [onde a skill roda](#onde-a-skill-roda).
+3. Se for uma skill manual, aplique [Skill manual](#skill-manual).
+4. Rode `node scripts/validate.mjs`.
 
-## Grupos
+O nome da skill é único no plugin inteiro: a chamada é `/lugom:<nome>`. Toda skill fica
+direto em `skills/`, sem subpasta de grupo: o formato de plugin não procura mais fundo.
 
-| Grupo | Para quê | Regras |
+## Onde a skill roda
+
+O plugin é instalado inteiro em toda ferramenta: Claude Code, Codex e ChatGPT.
+
+| Tipo | Quando | Regras |
 | - | - | - |
-| `skills/resources` | Uma tarefa específica (editar vídeo, por exemplo) | Todas as deste arquivo |
-| `skills/dev` | Fluxo de desenvolvimento | [Skills só para o Claude Code](#skills-só-para-o-claude-code) |
-
-O nome da skill é único no plugin inteiro: a chamada é `/lugom:<nome>`, sem o grupo.
-Uma skill criada direto em `skills/`, fora de um grupo, não é carregada.
+| Portátil | O padrão | Todas as deste arquivo |
+| Só para o Claude Code | A skill não funciona sem um recurso dele, como os agentes do plugin ou a pasta `.claude/` | [Skills só para o Claude Code](#skills-só-para-o-claude-code) |
 
 ## Como o agente usa a skill
 
@@ -29,15 +31,15 @@ em arquivos separados.
 ## Pasta
 
 ```
-skills/<grupo>/<nome>/
+skills/<nome>/
 ├── SKILL.md       obrigatório
 ├── scripts/       código que o agente executa
 ├── references/    documentação lida sob demanda
 └── assets/        modelos, imagens e dados
 ```
 
-Em `skills/resources`, a pasta é autocontida: não cite arquivos de fora dela nem outra
-skill.
+Uma skill pode chamar qualquer outra skill do plugin pelo nome (`lugom:<nome>`). Não cite
+arquivos de fora da pasta da skill.
 
 ## Frontmatter
 
@@ -57,8 +59,8 @@ description: O que a skill faz e quando usá-la.
 | `metadata` | Mapa de texto para texto. |
 | `allowed-tools` | Ferramentas pré-aprovadas, separadas por espaço. Experimental. |
 
-Em `skills/resources`, não use outros campos, exceto `disable-model-invocation` em skill
-manual.
+Além desses, uma skill portátil só usa `disable-model-invocation`, em skill manual, e
+`user-invocable`, em skill que só o modelo chama.
 
 ## Corpo
 
@@ -87,21 +89,34 @@ tratando o agente por "você".
 
 ## Skills só para o Claude Code
 
-Valem para `skills/dev`. Elas formam um sistema e usam recursos do
-Claude Code, então três regras acima mudam:
+Marque a skill com os dois itens. O validador falha se faltar o segundo.
 
-- Podem citar outras skills e agentes do plugin pelo nome.
-- Podem usar campos de frontmatter do Claude Code, como `disable-model-invocation`,
-  `user-invocable`, `allowed-tools`, `context` e `agent`.
-- Podem depender de subagentes, lista de tarefas e comandos de barra.
+1. No frontmatter, exatamente assim:
 
-Não levam `agents/openai.yaml` nem a frase final de skill manual na `description`: não
-são distribuídas para outras ferramentas.
+   ```yaml
+   compatibility: "Só para o Claude Code."
+   ```
+
+2. Em `skills/<nome>/agents/openai.yaml`, para o Codex e o ChatGPT não ativarem a skill
+   sozinhos:
+
+   ```yaml
+   policy:
+     allow_implicit_invocation: false
+   ```
+
+Com a marca, a skill pode:
+
+- Citar os agentes do plugin pelo nome.
+- Usar os outros campos de frontmatter do Claude Code, como `context` e `agent`.
+- Depender de subagentes e comandos de barra, sem descrever alternativa.
+
+O `package.sh` não gera zip dela.
 
 ## Skill manual
 
-Vale para `skills/resources`. Skill que só roda quando o usuário a chama pelo nome. Exige os três itens; o validador
-falha se só um dos dois primeiros estiver presente.
+Skill que só roda quando o usuário a chama pelo nome. Exige os três itens; o validador
+falha se faltar o segundo. Uma skill só para o Claude Code dispensa o terceiro.
 
 1. No frontmatter, para o Claude Code (chamada: `/lugom:<nome>`):
 
@@ -109,7 +124,7 @@ falha se só um dos dois primeiros estiver presente.
    disable-model-invocation: true
    ```
 
-2. Em `skills/resources/<nome>/agents/openai.yaml`, para Codex (`$<nome>`) e ChatGPT (`@<nome>`):
+2. Em `skills/<nome>/agents/openai.yaml`, para Codex (`$<nome>`) e ChatGPT (`@<nome>`):
 
    ```yaml
    policy:

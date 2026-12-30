@@ -2,6 +2,7 @@
 name: maintain-verification-skill
 description: "Revisa a skill de verificação de um projeto e o mapa de funcionalidades dela: confere cada funcionalidade no código e ao vivo, e corrige o que ficou desatualizado. Use com /lugom:maintain-verification-skill."
 disable-model-invocation: true
+compatibility: "Só para o Claude Code."
 ---
 
 # Maintain a verification skill

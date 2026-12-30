@@ -1,6 +1,8 @@
 # Filosofia das skills de dev
 
-Vale para tudo em `skills/dev`. As skills de `skills/resources` não seguem este arquivo.
+Vale para as skills do fluxo de desenvolvimento: a `thread`, as skills que ela chama e as
+que mantêm o fluxo (`retro`, `create-verification-skill`, `maintain-verification-skill`).
+As outras skills do plugin não seguem este arquivo.
 
 Toda skill, playbook ou princípio de dev respeita as regras abaixo. Se uma mudança contraria
 uma delas, pare e pergunte ao usuário antes de escrever.
@@ -40,8 +42,10 @@ também dispara o CI. O PR abre uma vez, pronto para revisão.
 7. **Vira skill o que tem um segundo usuário.** Entrevista, revisão, TDD e princípios são skills,
    porque o usuário e os subagentes também usam. Playbooks são arquivos do roteador, porque
    só ele usa.
-8. **Feito para o Claude Desktop.** Use os recursos nativos sempre que ajudarem: perguntas
-   com opções, artefatos, visualização no chat, lista de tarefas, subagentes.
+8. **Feito para o Claude Code, em qualquer app.** Use os recursos nativos sempre que
+   ajudarem: perguntas com opções, artefatos, visualização no chat, lista de tarefas,
+   subagentes. Só os subagentes existem em todo app: para os outros, diga a alternativa.
+   Não cite a ferramenta de um app pelo nome.
 9. **Nada de stack nem de onde roda.** As skills falam só de fluxo. Não citam linguagem,
    framework, plataforma, nuvem nem máquina.
 10. **Estrutura vale mais que regra escrita.** O que um script, um lint ou um teste consegue

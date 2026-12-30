@@ -29,70 +29,53 @@ function parseFrontmatter(text) {
 }
 
 // --- Skills ---
-// skills/<grupo>/<nome>/SKILL.md. O grupo define as regras: "resources" segue
-// docs/skills.md por inteiro; "dev" é só para o Claude Code.
-const GROUPS = ['dev', 'resources'];
+// skills/<nome>/SKILL.md, sem subpastas: o formato de plugin não procura mais fundo.
+// As regras estão em docs/skills.md.
 const skillsDir = join(root, 'skills');
 const isDir = (path) => statSync(path).isDirectory();
-const seen = new Map();
+const seen = new Set();
 let count = 0;
 const skillDirs = [];
 
-for (const entry of existsSync(skillsDir) ? readdirSync(skillsDir) : []) {
-  if (entry === '.gitkeep' || GROUPS.includes(entry)) continue;
-  fail(join(skillsDir, entry), `fora de um grupo; use skills/{${GROUPS.join(',')}}/<nome>/`);
-}
-
-for (const group of GROUPS) {
-  const groupDir = join(skillsDir, group);
-  if (!existsSync(groupDir)) {
-    fail(groupDir, 'pasta de grupo ausente');
+for (const dir of existsSync(skillsDir) ? readdirSync(skillsDir).filter((d) => isDir(join(skillsDir, d))) : []) {
+  const skillDir = join(skillsDir, dir);
+  const file = join(skillDir, 'SKILL.md');
+  if (!existsSync(file)) {
+    fail(skillDir, 'falta SKILL.md; toda skill fica direto em skills/<nome>/');
     continue;
   }
-  for (const dir of readdirSync(groupDir).filter((d) => isDir(join(groupDir, d)))) {
-    count += 1;
-    skillDirs.push(join(groupDir, dir));
-    const file = join(groupDir, dir, 'SKILL.md');
-    if (!existsSync(file)) {
-      fail(join(groupDir, dir), 'falta SKILL.md');
-      continue;
-    }
-    const fm = parseFrontmatter(readFileSync(file, 'utf8'));
-    if (!fm) {
-      fail(file, 'frontmatter YAML ausente ou malformado');
-      continue;
-    }
-    const { name, description } = fm;
-    if (!name) fail(file, 'campo "name" obrigatório');
-    else {
-      if (name !== dir) fail(file, `"name" (${name}) deve ser igual ao nome da pasta (${dir})`);
-      if (name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
-        fail(file, '"name" deve ter até 64 caracteres: minúsculas, números e hífens simples');
-      // O prefixo do plugin é o único namespace: /lugom:<nome> não distingue grupos
-      if (seen.has(name)) fail(file, `"name" repetido em skills/${seen.get(name)}/${name}`);
-      else seen.set(name, group);
-    }
-    if (!description) fail(file, 'campo "description" obrigatório');
-    else if (description.length > 1024) fail(file, '"description" passa de 1024 caracteres');
-    if (fm.compatibility && fm.compatibility.length > 500)
-      fail(file, '"compatibility" passa de 500 caracteres');
-
-    const openaiYaml = join(groupDir, dir, 'agents', 'openai.yaml');
-    if (group !== 'resources') {
-      if (existsSync(openaiYaml))
-        fail(openaiYaml, `skills/${group} é só para o Claude Code; remova agents/openai.yaml`);
-      continue;
-    }
-    // Skill manual: as duas chaves de "sem ativação automática" devem andar juntas
-    const manualClaude = fm['disable-model-invocation'] === 'true';
-    const manualOpenai =
-      existsSync(openaiYaml) &&
-      /^\s*allow_implicit_invocation:\s*false\s*$/m.test(readFileSync(openaiYaml, 'utf8'));
-    if (manualClaude && !manualOpenai)
-      fail(file, 'skill manual sem agents/openai.yaml com "allow_implicit_invocation: false"');
-    if (manualOpenai && !manualClaude)
-      fail(file, 'agents/openai.yaml desliga a ativação automática, mas falta "disable-model-invocation: true"');
+  count += 1;
+  skillDirs.push(skillDir);
+  const fm = parseFrontmatter(readFileSync(file, 'utf8'));
+  if (!fm) {
+    fail(file, 'frontmatter YAML ausente ou malformado');
+    continue;
   }
+  const { name, description } = fm;
+  if (!name) fail(file, 'campo "name" obrigatório');
+  else {
+    if (name !== dir) fail(file, `"name" (${name}) deve ser igual ao nome da pasta (${dir})`);
+    if (name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
+      fail(file, '"name" deve ter até 64 caracteres: minúsculas, números e hífens simples');
+    seen.add(name);
+  }
+  if (!description) fail(file, 'campo "description" obrigatório');
+  else if (description.length > 1024) fail(file, '"description" passa de 1024 caracteres');
+  if (fm.compatibility && fm.compatibility.length > 500)
+    fail(file, '"compatibility" passa de 500 caracteres');
+
+  // O Codex e o ChatGPT recebem o plugin inteiro. Skill manual ou só para o Claude Code
+  // não pode ser ativada sozinha por eles.
+  const openaiYaml = join(skillDir, 'agents', 'openai.yaml');
+  const manual = fm['disable-model-invocation'] === 'true';
+  const claudeOnly = fm.compatibility === 'Só para o Claude Code.';
+  const offInOpenai =
+    existsSync(openaiYaml) &&
+    /^\s*allow_implicit_invocation:\s*false\s*$/m.test(readFileSync(openaiYaml, 'utf8'));
+  if ((manual || claudeOnly) && !offInOpenai)
+    fail(file, 'skill manual ou só para o Claude Code sem agents/openai.yaml com "allow_implicit_invocation: false"');
+  if (offInOpenai && !manual && !claudeOnly)
+    fail(file, 'agents/openai.yaml desliga a ativação automática, mas falta "disable-model-invocation: true" ou \'compatibility: "Só para o Claude Code."\'');
 }
 
 // --- Agentes ---
@@ -122,7 +105,7 @@ function mdFiles(dir) {
     return entry.endsWith('.md') ? [path] : [];
   });
 }
-const known = new Set([...seen.keys(), ...agentNames]);
+const known = new Set([...seen, ...agentNames]);
 function checkMentions(file) {
   const text = readFileSync(file, 'utf8');
   for (const m of text.matchAll(/lugom:([a-z0-9]+(?:-[a-z0-9]+)*)/g))
@@ -183,13 +166,9 @@ if (portable && claude) {
       fail(join(root, path), `não lista o plugin "${portable.name}"`);
   }
 }
-// O Claude Code só enxerga subpastas de skills/ listadas no manifesto
-if (claude) {
-  const listed = [...(Array.isArray(claude.skills) ? claude.skills : [])].sort().join(' ');
-  const wanted = GROUPS.map((g) => `./skills/${g}`).sort().join(' ');
-  if (listed !== wanted)
-    fail(join(root, '.claude-plugin/plugin.json'), `"skills" deve listar exatamente: ${wanted}`);
-}
+// Sem "skills", o Claude Code procura em skills/<nome>/, como as demais ferramentas
+if (claude?.skills)
+  fail(join(root, '.claude-plugin/plugin.json'), 'não defina "skills": a pasta padrão é skills/<nome>/');
 
 // --- Dados pessoais e segredos ---
 const SKIP = new Set(['.git', 'node_modules', 'dist', 'tmp']);

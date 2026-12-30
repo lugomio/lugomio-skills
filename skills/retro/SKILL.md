@@ -2,6 +2,7 @@
 name: retro
 description: "Revê a sessão e propõe ajustes nas skills do plugin a partir do que deu errado. Use com /lugom:retro, no fim de uma sessão de trabalho."
 disable-model-invocation: true
+compatibility: "Só para o Claude Code."
 ---
 
 # Retro

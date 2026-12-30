@@ -68,10 +68,15 @@ if raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Pasta das conversas: ~/.claude/projects/<slug>. O slug é o caminho do
-# repositório com cada "/" e "." trocado por "-".
-slug=$(printf '%s' "$main_wt" | sed 's#[/.]#-#g')
-transcripts="$HOME/.claude/projects/$slug"
+# Pastas das conversas: ~/.claude/projects/<slug>. O slug é o caminho em que a
+# conversa foi aberta, com tudo que não é letra ou número trocado por "-". Uma
+# conversa pode nascer em qualquer worktree e mexer em outro, como faz a que
+# inicia workers. Por isso a busca passa pelas pastas de todos eles.
+transcripts=()
+while IFS= read -r path; do
+	dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$(printf '%s' "$path" | sed 's#[^A-Za-z0-9]#-#g')"
+	[ -d "$dir" ] && transcripts+=("$dir")
+done < <(git worktree list --porcelain | sed -n 's/^worktree //p')
 now=$(date +%s)
 
 echo "# base: $base"
@@ -111,8 +116,8 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# Conversa mais recente que mexeu neste worktree. O caminho precisa vir
 	# seguido de "/" ou de aspas, para "app-1" não casar com "app-12".
 	last="-"; last_ts=0
-	if [ -d "$transcripts" ]; then
-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
+	if [ "${#transcripts[@]}" -gt 0 ]; then
+		f=$(rg -l -e "${wt}/" -e "${wt}\"" "${transcripts[@]}" 2>/dev/null \
 			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi

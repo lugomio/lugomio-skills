@@ -7,7 +7,7 @@ description: "Monta ou adapta um aparato local de navegador/CDP para controlar e
 
 Verifique a UI no app rodando, do jeito que um usuário usa, com evidência.
 
-Use primeiro o aparato que o repositório já tem: testes de ponta a ponta, Storybook, scripts de navegador ou de inicialização. Se não tiver, monte uma sonda temporária, fora do projeto, com a ferramenta de navegador que o ambiente já oferece. Não adicione dependência ao projeto só para isso.
+Use primeiro o aparato que o repositório já tem: testes de ponta a ponta, Storybook, scripts de navegador ou de inicialização. Se não tiver, monte uma sonda temporária, fora do projeto, com a ferramenta de navegador que o ambiente já oferece. Se o ambiente só libera o navegador dele a pedido do usuário, e o usuário não pediu, a sonda é um script que controla um navegador já instalado na máquina. Não adicione dependência ao projeto só para isso.
 
 - **Página certa.** Com várias janelas ou abas, escolha pelo marcador estável do app, como a raiz dele, e não pela ordem. Se nenhuma bater, liste os títulos e as URLs. Não tente adivinhar.
 - **Alvo certo.** Use papel de acessibilidade, rótulo ou atributo `data-*`. Coordenada só em último caso, com uma captura feita logo antes. Depois de uma navegação ou de uma mudança na estrutura, procure o elemento de novo.

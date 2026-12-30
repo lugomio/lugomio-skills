@@ -2,6 +2,7 @@
 name: thread
 description: "Conduz uma tarefa de desenvolvimento do começo ao fim: entrevista, corta o trabalho em fatias, delega a implementação a workers, revisa, prova e fecha. Use com /lugom:thread."
 disable-model-invocation: true
+compatibility: "Só para o Claude Code."
 ---
 
 # Thread
@@ -16,7 +17,7 @@ Primeiro veja se o atalho vale: uma mudança de poucas linhas em um arquivo e no
 
 Fora do atalho, siga os sete passos:
 
-1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas. O resumo de contexto apaga o texto do playbook: depois de um resumo, leia o arquivo de novo. Chame a ferramenta Skill com `lugom:checks` antes de rodar o primeiro teste.
+1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas. Se não houver ferramenta de lista, escreva os passos na resposta. O resumo de contexto apaga o texto do playbook: depois de um resumo, leia o arquivo de novo. Chame a ferramenta Skill com `lugom:checks` antes de rodar o primeiro teste.
 2. **Feche as decisões.** Se sobrar decisão que é do usuário, chame a ferramenta Skill com `lugom:grilling`. Se a dúvida se resolve rodando algo, siga `playbooks/prototype.md` em vez de perguntar.
 3. **Defina a forma.** Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`.
 4. **Delegue.** Chame a ferramenta Skill com `lugom:swarm`. Ela corta o trabalho em fatias, inicia os workers e junta os resultados.

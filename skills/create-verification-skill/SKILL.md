@@ -2,6 +2,7 @@
 name: create-verification-skill
 description: "Gera uma skill de verificação própria do projeto, que usa o app do jeito que um usuário usa. Use com /lugom:create-verification-skill."
 disable-model-invocation: true
+compatibility: "Só para o Claude Code."
 ---
 
 # Create a verification skill

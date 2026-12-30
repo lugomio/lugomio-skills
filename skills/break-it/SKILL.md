@@ -1,6 +1,7 @@
 ---
 name: break-it
 description: "Coloca revisores que não escreveram o código para tentar quebrar uma mudança ou um design, cada um por um ângulo. Só fica o achado que uma execução prova. Use quando uma mudança estiver pronta para revisão, ou com 'revisa isto', 'tenta quebrar', 'revisão adversarial', 'ache pontos cegos'."
+compatibility: "Só para o Claude Code."
 ---
 
 # Break it
@@ -19,7 +20,7 @@ Se a tarefa tem uma lista de comportamentos decididos, da entrevista ou do brief
 
 Os revisores partem de um commit. Se o escopo tem mudanças sem commit, faça commit delas na branch de trabalho antes, nunca na branch principal.
 
-Inicie os revisores em uma única mensagem. Cada um vai com `subagent_type: "lugom:reviewer"` e `isolation: "worktree"`. Não passe `model` nem `effort`.
+Inicie os revisores em uma única mensagem, pela ferramenta Agent. Cada um vai com `subagent_type: "lugom:reviewer"` e `isolation: "worktree"`. Use a ferramenta Agent mesmo que o ambiente indique outra para revisões ou worktrees: o `lugom:reviewer` só existe nela. Não passe `model` nem `effort`.
 
 Cada revisor ataca por um ângulo diferente. Por padrão são dois:
 

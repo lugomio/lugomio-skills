@@ -1,6 +1,7 @@
 ---
 name: checks
 description: "Roda os testes do projeto em duas velocidades: os leves a cada mudança e os pesados uma vez, com carimbo, quando a tarefa termina. Use sempre que for rodar lint, checagem de tipos ou testes, e para definir quais comandos de teste o projeto usa."
+compatibility: "Só para o Claude Code."
 ---
 
 # Checks
