@@ -11,9 +11,10 @@ Amarre toda correção a uma medição. Ler o código-fonte não substitui medir
    5. Faça quando ninguém estiver olhando.
    6. Faça em paralelo.
    7. Faça mais barato.
-3. Delegue a correção. Chame a ferramenta Skill com `lugom:swarm`. Depois meça de novo com o mesmo comando.
-4. Uma mudança por medição. Se o número não se mover além do ruído, reverta a mudança. Uma mudança neutra não fica (o princípio **sequence-verifiable-units**).
-5. Se a medição só sai dos testes pesados, vale a regra de medição da skill `lugom:checks`.
-6. Pare e relate.
+3. Mostre o caminho, uma vez, antes da primeira correção. Siga `playbooks/opening-an-issue.md`, com a linha de base e as hipóteses na ordem em que você vai tentar, e espere o ok do usuário.
+4. Delegue a correção. Chame a ferramenta Skill com `lugom:swarm`. Depois meça de novo com o mesmo comando.
+5. Uma mudança por medição. Se o número não se mover além do ruído, reverta a mudança. Uma mudança neutra não fica (o princípio **sequence-verifiable-units**).
+6. Se a medição só sai dos testes pesados, vale a regra de medição da skill `lugom:checks`.
+7. Pare e relate.
 
 **Relatório:** o número da linha de base, o número depois da correção, a diferença e o comando da medição.

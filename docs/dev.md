@@ -11,12 +11,14 @@ uma delas, pare e pergunte ao usuário antes de escrever.
 
 1. **A melhor spec é o código.** Não escrevemos spec, ticket nem documento de plano. O que
    fica registrado é o código, os commits e a descrição do PR. A única exceção é a lista de
-   fases do playbook Large change, que guarda só as fases e some no último PR.
+   fases do playbook Large change, que guarda só as fases e some no último PR. A issue da
+   tarefa não é spec: ela mostra o que a thread entendeu e o caminho, para o usuário revisar
+   antes do código. Nada dela vira arquivo no repositório.
 2. **Entrevista primeiro, protótipo depois.** Decisão que é do usuário se resolve com
    perguntas, sempre com uma resposta recomendada. Dúvida que dá para resolver rodando algo
    vira protótipo, não pergunta.
-3. **O usuário entra só nos pontos cruciais.** São as decisões da entrevista, o aviso de que
-   a tarefa terminou e o merge. No meio, quem carrega o trabalho é o modelo.
+3. **O usuário entra só nos pontos cruciais.** São as decisões da entrevista, o ok na
+   issue, o aviso de que a tarefa terminou e o merge. No meio, quem carrega o trabalho é o modelo.
 4. **Um roteador na frente.** O fluxo de dev começa em `/lugom:thread`. Toda skill também pode
    ser chamada direto.
 
@@ -26,11 +28,13 @@ uma delas, pare e pergunte ao usuário antes de escrever.
 | - | - |
 | Ler e consultar: código, documentação, web, tickets, PRs, logs | Livre |
 | Trabalho local que se desfaz: código, testes, commits em branch de trabalho | Livre |
+| Criar, atualizar e fechar a issue da tarefa | Livre |
+| Começar a implementar, fora do atalho | Depois do ok do usuário na issue |
 | Push e abertura do PR | Só quando o usuário disser que a tarefa terminou |
 | Commits de correção em um PR já aberto, respostas a revisores, tickets e issues | Livre |
 | Merge, deploy, apagar dados, mensagem para fora do projeto | Sempre esperam o usuário |
 
-Durante a tarefa, nada vai para o GitHub. Um PR aberto cedo gasta CI à toa, e PR em rascunho
+Durante a tarefa, só a issue vai para o GitHub. Um PR aberto cedo gasta CI à toa, e PR em rascunho
 também dispara o CI. O PR abre uma vez, pronto para revisão.
 
 ## Como as skills são montadas
