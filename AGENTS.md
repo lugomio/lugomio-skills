@@ -33,6 +33,7 @@ ChatGPT recebem o mesmo plugin inteiro. Cada skill é escrita uma única vez em
 ```
 skills/<nome>/           uma pasta por skill
 skills/thread/           roteador do fluxo de dev, com playbooks/
+skills/subthread/        condução de uma tarefa, dos workers ao PR
 skills/principles/       princípios de engenharia, um arquivo cada
 skills/swarm/            divisão em fatias, workers em paralelo e junção
 skills/architect/        tipos, assinaturas e módulos antes do código

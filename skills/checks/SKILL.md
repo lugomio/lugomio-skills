@@ -13,8 +13,8 @@ Os testes rodam em duas velocidades. A divisão é pelo custo de rodar, não pel
 | Precisa subir algo | Nada, ou só o banco do próprio worktree | App, navegador, aparelho ou banco compartilhado |
 | Duração | Segundos, até cerca de um minuto | Minutos ou horas |
 | Escopo | Só os arquivos que mudaram | O projeto inteiro |
-| Quando roda | A cada mudança | Uma vez, quando o usuário diz que a tarefa terminou |
-| Quem roda | Quem escreve código | Só a conversa principal |
+| Quando roda | A cada mudança | Uma vez, com a tarefa pronta, antes do PR |
+| Quem roda | Quem escreve código | Só a conversa principal da tarefa: a thread ou a subthread |
 
 Os comandos do projeto ficam em `.claude/rules/lugom-checks.md`. Rode cada um como está escrito. O `heavy-check.sh` que aparece neles é o `scripts/heavy-check.sh` da pasta desta skill.
 
