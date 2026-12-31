@@ -37,6 +37,7 @@ uma delas, pare e pergunte ao usuário antes de escrever.
 | Push e abertura do PR, pela subthread | O ok na issue já autoriza |
 | Push e abertura do PR, de tarefa feita na thread | Só quando o usuário disser que a tarefa terminou |
 | Commits de correção em um PR já aberto, respostas a revisores, tickets e issues | Livre |
+| Encerrar a sessão e remover o worktree e a branch local de uma tarefa cujo PR já entrou, sem nada a perder | Livre |
 | Merge, deploy, apagar dados, mensagem para fora do projeto | Sempre esperam o usuário |
 
 Até a tarefa ficar pronta, só a issue vai para o GitHub. Um PR aberto cedo gasta CI à toa,

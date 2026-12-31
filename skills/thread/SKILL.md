@@ -57,6 +57,13 @@ A sessão começa sem saber nada desta conversa. A primeira mensagem é o **brie
 - Quando um PR entrar, avise as subthreads com PR aberto ou em andamento que mexem na mesma parte: cada uma traz a base e resolve os conflitos do próprio PR. Se nada avisa você do merge, confira os PRs sempre que o usuário escrever.
 - Quando o usuário perguntar como estão as tarefas, ou depois de um resumo de contexto, monte o quadro pelas issues, pelos PRs e pelas sessões abertas, e não de memória.
 
+**Encerrar.** Quando o PR de uma subthread entrar, feche o que ela deixou, nesta ordem:
+
+1. Veja se há algo a perder: arquivo modificado ou não rastreado no worktree, ou commit na branch local que não está no PR. Compare com o último commit do PR, e não com a base: depois de um squash, a base não tem os commits da branch. Se houver, mostre ao usuário o que é e pergunte. Até a resposta, não encerre nem remova nada dessa tarefa.
+2. Encerre a sessão sem apagar a conversa. Se o ambiente não deixa você encerrar, diga ao usuário qual sessão ele pode fechar.
+3. Se `.claude/rules/lugom-checks.md` tiver `limpeza do worktree`, rode esse comando dentro do worktree. Se ele falhar, mantenha o worktree e relate.
+4. Remova o worktree com `git worktree remove <caminho>`, sem `--force`, e a branch local com `git branch -D <nome>`. Se o git recusar a remoção do worktree, volte ao item 1.
+
 **Sem subthread.** Conduza a tarefa nesta conversa se o ambiente não abre sessões, se elas não conseguem mandar mensagem para cá ou se o usuário pedir. Crie a branch de trabalho, chame a ferramenta Skill com `lugom:subthread` e siga os passos dela você mesmo. As perguntas vão direto ao usuário, e o push e o PR esperam ele dizer que a tarefa terminou. UI review também implementa assim.
 
 ## Outras skills
@@ -87,6 +94,7 @@ Se o projeto não tem um jeito de rodar o app por script, sugira ao usuário o c
 | Push e abertura do PR, de tarefa feita nesta conversa | Só quando o usuário disser que a tarefa terminou |
 | Commits de correção em um PR que já está aberto | Livre |
 | Responder a revisores e atualizar tickets e issues | Livre |
+| Encerrar a sessão e remover o worktree e a branch local de uma tarefa cujo PR já entrou, sem nada a perder | Livre |
 | Merge, deploy, apagar dados, mensagem para fora do projeto | Sempre esperam o usuário |
 
 - **Nunca faça commit direto na branch principal.** Se você estiver nela ou em uma branch de outra tarefa, crie a branch de trabalho a partir da base remota, com `git switch --no-track -c <nome> origin/<base>`. Diga no relatório o que a troca de base trouxe.
