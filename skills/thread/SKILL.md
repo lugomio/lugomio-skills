@@ -20,7 +20,7 @@ Fora do atalho, siga os seis passos:
 1. **Entenda.** Diga com as suas palavras o objetivo do usuário e a menor mudança que atende esse objetivo. Chame a ferramenta Skill com `lugom:principles`. Escolha o playbook pela tabela do fim deste arquivo e copie os passos dele para a lista de tarefas. Se não houver ferramenta de lista, escreva os passos na resposta. O resumo de contexto apaga o texto do playbook: depois de um resumo, leia o arquivo de novo. Chame a ferramenta Skill com `lugom:checks` antes de rodar o primeiro teste.
 2. **Feche as decisões.** Se sobrar decisão que é do usuário, chame a ferramenta Skill com `lugom:grilling`. Se a dúvida se resolve rodando algo, siga `playbooks/prototype.md` em vez de perguntar. A confirmação que a `lugom:grilling` pede no fim é o ok do passo 4: não peça as duas.
 3. **Defina a forma.** Se a mudança cria ou altera uma interface que outros arquivos usam, ou mexe em mais de um módulo, chame a ferramenta Skill com `lugom:architect`. O contrato vai no briefing. Quem faz o commit dele é a subthread.
-4. **Mostre o caminho.** Siga `playbooks/opening-an-issue.md`: uma issue com o que você entendeu e o caminho que vai seguir. Espere o ok do usuário. Ele autoriza a implementação, o push e o PR da tarefa. Antes dele, não abra a subthread.
+4. **Mostre o caminho.** Siga `playbooks/opening-an-issue.md`: uma issue com o problema, as evidências e a solução proposta. Espere o ok do usuário. Ele autoriza a implementação, o push e o PR da tarefa. Antes dele, não abra a subthread.
 5. **Entregue.** Abra a subthread, como a seção "Subthreads" explica. Diga ao usuário que a tarefa começou e que ele já pode passar a próxima.
 6. **Acompanhe.** Cuide das mensagens da subthread até o merge, como a mesma seção explica.
 
@@ -49,7 +49,7 @@ A sessão começa sem saber nada desta conversa. A primeira mensagem é o **brie
 | - | - |
 | `BLOCKED` | Se a issue ou uma decisão do usuário já responde, ou se a escolha se desfaz, responda você. Se a decisão é do usuário, leve a pergunta a ele com o nome da tarefa e a recomendação, e devolva a resposta |
 | `ISSUES` | Resolva o que for seu, como uma decisão ou um caminho novo, e devolva. Leve ao usuário o que muda a issue |
-| `PASS` | Confira se cada item de "Como vamos saber que está pronto" da issue tem prova. Se faltar, devolva. Se não faltar, relate ao usuário |
+| `PASS` | Confira se cada critério de aceitação da issue tem prova. Se faltar, devolva. Se não faltar, marque os critérios na issue e relate ao usuário |
 
 - Se a mensagem chegar com uma pergunta sua ao usuário em aberto, dê o recado em poucas linhas e repita a pergunta no fim.
 - Se uma resposta muda a issue, edite a issue antes de devolver.

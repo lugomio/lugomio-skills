@@ -13,8 +13,8 @@ uma delas, pare e pergunte ao usuário antes de escrever.
 1. **A melhor spec é o código.** Não escrevemos spec, ticket nem documento de plano. O que
    fica registrado é o código, os commits e a descrição do PR. A única exceção é a lista de
    fases do playbook Large change, que guarda só as fases e some no último PR. A issue da
-   tarefa não é spec: ela mostra o que a thread entendeu e o caminho, para o usuário revisar
-   antes do código. Nada dela vira arquivo no repositório.
+   tarefa não é spec: ela explica o problema, com evidências, e a solução proposta, para o
+   usuário revisar antes do código. Nada dela vira arquivo no repositório.
 2. **Entrevista primeiro, protótipo depois.** Decisão que é do usuário se resolve com
    perguntas, sempre com uma resposta recomendada. Dúvida que dá para resolver rodando algo
    vira protótipo, não pergunta.
